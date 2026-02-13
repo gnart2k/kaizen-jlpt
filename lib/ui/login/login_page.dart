@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc_template/base/constants/ui/app_colors.dart';
 import 'package:flutter_bloc_template/base/shared_view/foundation_state.dart';
 import 'package:flutter_bloc_template/base/shared_view/dialog/app_dialogs.dart';
@@ -19,6 +20,8 @@ import '../widgets/auth_prompt_widget.dart';
 import '../widgets/social_auth_provider/social_auth_provider_page.dart';
 import '../widgets/via_widget.dart';
 import 'bloc/login_bloc.dart';
+import 'bloc/login_event.dart';
+import 'bloc/login_state.dart';
 
 @RoutePage()
 class LoginPage extends StatefulWidget {
@@ -51,14 +54,18 @@ class _LoginPageState extends FoundationState<LoginPage, LoginBloc> {
             CommonTextField(
               hintText: S.current.email,
               prefixIconPath: Assets.icons.message.path,
-              onChanged: (val) {},
+              onChanged: (val) {
+                bloc.add(LoginEmailChangedEvent(val));
+              },
             ),
             const Gap(20),
             CommonTextField(
               obscureText: true,
               hintText: S.current.password,
               prefixIconPath: Assets.icons.lock.path,
-              onChanged: (val) {},
+              onChanged: (val) {
+                bloc.add(LoginPasswordChangedEvent(val));
+              },
             ),
             const Gap(20),
             Center(
@@ -69,24 +76,29 @@ class _LoginPageState extends FoundationState<LoginPage, LoginBloc> {
               ),
             ),
             const Gap(20),
-            CommonButton(
-              enable: true,
-              onPressed: () {
-                // bloc.add(LoginSubmittedEvent());
-                AppDialogs.showPopup(
-                  context,
-                  builder: (context) {
-                    return Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [],
-                    );
+            BlocConsumer<LoginBloc, LoginState>(
+              listener: (context, state) {
+                if (state.error != null) {
+                  AppDialogs.showPopup(
+                    context,
+                    child: Text(state.error.toString()),
+                  );
+                }else if(state.isSuccess){
+                  context.router.replaceAll([
+                    const HomeRoute(),
+                  ]);
+                }
+              },
+              builder: (context, state) {
+                return CommonButton(
+                  enable: !state.isLoading,
+                  onPressed: () {
+                    bloc.add(LoginSubmittedEvent());
                   },
+                  title: S.current.sign_in,
+                  fullWidth: true,
                 );
               },
-              title: S.current.sign_in,
-              fullWidth: true,
             ),
             const Gap(Dimens.paddingVerticalLarge),
             Center(

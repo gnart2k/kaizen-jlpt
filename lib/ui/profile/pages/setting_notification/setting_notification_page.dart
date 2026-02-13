@@ -19,7 +19,7 @@ class SettingNotificationPage extends StatefulWidget {
 }
 
 class _SettingNotificationPageState extends FoundationState<SettingNotificationPage, SettingNotificationBloc> {
-  List<NotificationSetting> _selects = [];
+  final List<NotificationSetting> _selects = [];
 
   @override
   Widget buildPage(BuildContext context) {

@@ -46,7 +46,7 @@ class CourseAboutTabWidget extends StatelessWidget {
               Expanded(
                 child: Row(
                   children: [
-                    CommonImageView(imageUrl: '', width: 60, height: 60, radius: 100),
+                    const CommonImageView(imageUrl: '', width: 60, height: 60, radius: 100),
                     const Gap(20),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc_template/base/constants/ui/app_text_styles.dart';
 import 'package:flutter_bloc_template/navigation/router.gr.dart';
 import 'package:flutter_bloc_template/resource/generated/assets.gen.dart';
-import 'package:flutter_bloc_template/ui/profile/pages/setting_payment/setting_payment_page.dart';
 import 'package:gap/gap.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../base/constants/ui/app_colors.dart';
 
@@ -24,14 +24,22 @@ class ProfileSettingListViewWidget extends StatelessWidget {
           icon: Assets.icons.profileCurved.svg(),
         ),
         _item(
-            onTap: () => AutoRouter.of(context).push(const SettingNotificationRoute()),
+            onTap: () =>
+                AutoRouter.of(context).push(const SettingNotificationRoute()),
             label: 'Notification',
             icon: Assets.icons.notificationCurved.svg()),
         _item(
-            onTap: () => AutoRouter.of(context).push(const SettingPaymentRoute()), label: 'Payment', icon: Assets.icons.walletCurved.svg()),
-        _item(onTap: () {}, label: 'Security', icon: Assets.icons.shieldDoneCurved.svg()),
+            onTap: () =>
+                AutoRouter.of(context).push(const SettingPaymentRoute()),
+            label: 'Payment',
+            icon: Assets.icons.walletCurved.svg()),
         _item(
-          onTap: () => AutoRouter.of(context).push(const SettingNotificationRoute()),
+            onTap: () {},
+            label: 'Security',
+            icon: Assets.icons.shieldDoneCurved.svg()),
+        _item(
+          onTap: () =>
+              AutoRouter.of(context).push(const SettingNotificationRoute()),
           label: 'Language',
           icon: Assets.icons.moreCircleCurved.svg(),
           trailing: Row(
@@ -60,22 +68,47 @@ class ProfileSettingListViewWidget extends StatelessWidget {
                           enable = !enable;
                         });
                       },
-                      child: enable ? Assets.icons.toggleEnable.svg() : Assets.icons.toggleDisabled.svg(),
+                      child: enable
+                          ? Assets.icons.toggleEnable.svg()
+                          : Assets.icons.toggleDisabled.svg(),
                     );
                   },
                 );
               },
             )),
-        _item(onTap: () {}, label: 'Privacy Policy', icon: Assets.icons.lockCurved.svg()),
+        _item(
+            onTap: () {},
+            label: 'Privacy Policy',
+            icon: Assets.icons.lockCurved.svg()),
         _item(
             onTap: () => AutoRouter.of(context).push(const HelpCenterRoute()),
             label: 'Help Center',
             icon: Assets.icons.infoSquareCurved.svg()),
-        _item(onTap: () {}, label: 'Invite Friends', icon: Assets.icons.usersCurve.svg()),
         _item(
-          onTap: () {},
+            onTap: () {},
+            label: 'Invite Friends',
+            icon: Assets.icons.usersCurve.svg()),
+        _item(
+          onTap: () async {
+            print("object");
+            try {
+              await Supabase.instance.client.auth.signOut();
+              if (context.mounted) {
+                context.router.replaceAll([
+                  const LoginRoute(),
+                ]);
+              }
+            } catch (e) {
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Logout failed: $e')),
+                );
+              }
+            }
+          },
           label: 'Logout',
-          labelStyle: AppTextStyles.bodyXLargeBold.copyWith(color: AppColors.current.error),
+          labelStyle: AppTextStyles.bodyXLargeBold
+              .copyWith(color: AppColors.current.error),
           icon: Assets.icons.logoutCurved.svg(
               colorFilter: ColorFilter.mode(
             AppColors.current.error,

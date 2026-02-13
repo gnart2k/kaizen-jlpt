@@ -14,7 +14,6 @@ import 'package:flutter_bloc_template/ui/home/components/home_search_widget.dart
 import 'package:flutter_bloc_template/ui/home/components/home_top_mentors_widget.dart';
 import 'package:gap/gap.dart';
 
-import '../../base/shared_view/dialog/common_dialog.dart';
 import '../../domain/entity/course/category_entity.dart';
 import 'bloc/home_bloc.dart';
 import 'bloc/home_event.dart';

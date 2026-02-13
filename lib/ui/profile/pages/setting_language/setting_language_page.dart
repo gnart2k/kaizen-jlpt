@@ -18,7 +18,7 @@ class _SettingLanguagePageState extends State<SettingLanguagePage> {
   Widget build(BuildContext context) {
     return CommonScaffold(
       appBar: CommonAppBar(text: 'Language'),
-      body: SingleChildScrollView(
+      body: const SingleChildScrollView(
         child: Column(
           children: [],
         ),

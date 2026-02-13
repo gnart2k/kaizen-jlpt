@@ -4,16 +4,11 @@ import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc_template/base/bloc/load_status.dart';
-import 'package:flutter_bloc_template/base/constants/ui/app_colors.dart';
-import 'package:flutter_bloc_template/base/constants/ui/app_text_styles.dart';
 import 'package:flutter_bloc_template/base/constants/ui/dimens.dart';
 import 'package:flutter_bloc_template/base/extension/context_extension.dart';
-import 'package:flutter_bloc_template/base/helper/duration_provider.dart';
 import 'package:flutter_bloc_template/base/shared_view/common_app_bar.dart';
 import 'package:flutter_bloc_template/base/shared_view/common_scaffold.dart';
 import 'package:flutter_bloc_template/base/shared_view/dialog/app_dialogs.dart';
-import 'package:flutter_bloc_template/domain/entity/course/search_history_entity.dart';
-import 'package:flutter_bloc_template/resource/generated/assets.gen.dart';
 import 'package:flutter_bloc_template/ui/home/components/home_search_widget.dart';
 import 'package:flutter_bloc_template/ui/home/page/home_search/bloc/home_search_bloc.dart';
 import 'package:flutter_bloc_template/ui/home/page/home_search/bloc/home_search_event.dart';
@@ -22,7 +17,6 @@ import 'package:flutter_bloc_template/ui/home/page/home_search/components/home_s
 import 'package:flutter_bloc_template/ui/home/page/home_search/components/home_search_history_list_widget.dart';
 import 'package:flutter_bloc_template/ui/home/page/home_search/components/home_search_result_list_widget.dart';
 import 'package:flutter_bloc_template/ui/home/page/home_search/components/home_search_suggestion_list_widget.dart';
-import 'package:gap/gap.dart';
 
 import '../../../../base/shared_view/foundation_state.dart';
 import '../../../../base/shared_view/common_circle_loading.dart';

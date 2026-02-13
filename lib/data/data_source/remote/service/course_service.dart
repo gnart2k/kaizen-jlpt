@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc_template/data/data_source/remote/dto/course/category_response_dto.dart';
 import 'package:flutter_bloc_template/data/data_source/remote/dto/course/course_response_dto.dart';

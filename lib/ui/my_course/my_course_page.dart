@@ -85,7 +85,7 @@ class _MyCoursePageState extends State<MyCoursePage> {
         ),
         child: Row(
           children: [
-            CommonImageView(
+            const CommonImageView(
               imageUrl: 'https://i.postimg.cc/mDJxhrrz/76f9cfe3aa38ebef858972c66a205bef.jpg',
               width: 100,
               height: 100,

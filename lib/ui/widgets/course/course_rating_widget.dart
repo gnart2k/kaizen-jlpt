@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:intl/intl.dart';
 
 import '../../../base/constants/ui/app_colors.dart';
 import '../../../base/constants/ui/app_text_styles.dart';

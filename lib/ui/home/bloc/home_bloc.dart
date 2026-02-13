@@ -11,12 +11,10 @@ import 'package:flutter_bloc_template/domain/use_case/course/fetch_most_popular_
 import 'package:flutter_bloc_template/domain/use_case/course/fetch_promote_list_use_case.dart';
 import 'package:flutter_bloc_template/domain/use_case/course/fetch_top_mentor_list_use_case.dart';
 import 'package:flutter_bloc_template/domain/use_case/course/toggle_favourite_course_use_case.dart';
-import 'package:flutter_bloc_template/domain/use_case/user/fetch_profile_use_case.dart';
 import 'package:flutter_bloc_template/ui/home/bloc/home_event.dart';
 import 'package:flutter_bloc_template/ui/home/bloc/home_state.dart';
 import 'package:injectable/injectable.dart';
 
-import '../../../domain/use_case/course/watch_favorite_course_stream_use_case.dart';
 
 @injectable
 class HomeBloc extends BaseBloc<HomeEvent, HomeState> {

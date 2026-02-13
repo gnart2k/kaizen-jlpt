@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_bloc_template/base/extension/context_extension.dart';
 
 import '../../resource/generated/assets.gen.dart';
 import '../constants/ui/app_colors.dart';

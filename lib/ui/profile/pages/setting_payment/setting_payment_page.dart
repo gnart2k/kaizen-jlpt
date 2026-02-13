@@ -25,7 +25,7 @@ class _SettingPaymentPageState extends State<SettingPaymentPage> with TickerProv
         centerTitle: false,
         onLeadingPressed: () => AutoRouter.of(context).back(),
       ),
-      body: SingleChildScrollView(
+      body: const SingleChildScrollView(
         child: Column(
           children: [],
         ),

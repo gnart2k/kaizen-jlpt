@@ -6,7 +6,6 @@ import 'package:flutter_bloc_template/domain/entity/course/course_entity.dart';
 import 'package:flutter_bloc_template/domain/use_case/course/watch_favorite_course_stream_use_case.dart';
 import 'package:flutter_bloc_template/ui/widgets/course/course_rating_widget.dart';
 import 'package:gap/gap.dart';
-import 'package:intl/intl.dart';
 
 import '../../../base/constants/ui/app_colors.dart';
 import '../../../base/constants/ui/app_text_styles.dart';

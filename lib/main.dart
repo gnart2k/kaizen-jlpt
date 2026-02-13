@@ -15,6 +15,7 @@ import 'package:flutter_bloc_template/domain/use_case/config/load_app_config_use
 import 'package:flutter_bloc_template/navigation/router.dart';
 import 'package:flutter_bloc_template/navigation/router.gr.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'base/bloc/app_bloc/app_event.dart';
 import 'base/shared_view/foundation_state.dart';
@@ -22,6 +23,13 @@ import 'base/utils/http_utils.dart';
 import 'config/app_config.dart';
 import 'navigation/app_router_observer.dart';
 import 'resource/generated/l10n.dart';
+
+void main() {
+  initApp(
+    env: AppEnvironment.dev,
+    enableLog: kDebugMode,
+  );
+}
 
 Future<void> initApp({
   AsyncCallback beforeRun = _defaultBeforeRun,
@@ -52,6 +60,10 @@ Future<void> initApp({
 }
 
 Future<void> _defaultBeforeRun() async {
+  await Supabase.initialize(
+    url: 'https://akglosrqizjpbzrmvswf.supabase.co',
+    anonKey: 'sb_publishable_cd8ws5PCDxuC3YKWm-M86A_9Rp-obOx',
+  );
   // Default logic (if any) before app runs
   await AppConfig.instance().init();
 }
@@ -89,18 +101,7 @@ class _MyAppState extends FoundationState<_MyApp, AppBloc> {
       routeInformationParser: appRouter.defaultRouteParser(),
       routerDelegate: appRouter.delegate(
         navigatorObservers: () => [AppRouterObserver()],
-        deepLinkBuilder: (deepLink) => _handleDeepLinkBuilder(deepLink),
       ),
     );
-  }
-
-  FutureOr<DeepLink> _handleDeepLinkBuilder(PlatformDeepLink deepLink) async {
-    late List<PageRouteInfo> routes;
-    routes = [const SplashRoute()];
-
-    if (widget.config.isFirstLaunchApp) routes = [const OnboardingRoute()];
-
-    routes = [const MainRoute()];
-    return DeepLink(routes);
   }
 }

@@ -1,4 +1,7 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter_bloc_template/di/di.dart';
+import 'package:flutter_bloc_template/domain/use_case/config/load_app_config_use_case.dart';
+import 'package:flutter_bloc_template/navigation/middleware/auth_guard.dart';
 import 'package:flutter_bloc_template/navigation/router.gr.dart';
 import 'package:injectable/injectable.dart';
 
@@ -7,7 +10,11 @@ import 'package:injectable/injectable.dart';
 class AppRouter extends RootStackRouter {
   @override
   List<AutoRoute> get routes => [
-        AutoRoute(page: SplashRoute.page, initial: true),
+        AutoRoute(
+          page: SplashRoute.page,
+          initial: true,
+          guards: [AuthGuard(SL.get<LoadAppConfigUseCase>())],
+        ),
         AutoRoute(page: OnboardingRoute.page),
         AutoRoute(page: MainRoute.page),
         AutoRoute(page: LetInRoute.page),
@@ -16,7 +23,6 @@ class AppRouter extends RootStackRouter {
         AutoRoute(
           initial: false,
           page: MainRoute.page,
-          // guards: <AutoRouteGuard>[AuthGuard(di.get<CheckLoggedInUseCase>())],
           children: <AutoRoute>[
             AutoRoute(page: HomeRoute.page, initial: true),
             AutoRoute(page: MyCourseRoute.page),

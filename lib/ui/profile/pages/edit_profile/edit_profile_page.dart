@@ -11,7 +11,6 @@ import 'package:flutter_bloc_template/base/shared_view/common_scaffold.dart';
 import 'package:flutter_bloc_template/base/shared_view/common_text_field.dart';
 import 'package:flutter_bloc_template/base/shared_view/dialog/app_dialogs.dart';
 import 'package:flutter_bloc_template/base/shared_view/foundation_state.dart';
-import 'package:flutter_bloc_template/domain/entity/enum/enum.dart';
 import 'package:flutter_bloc_template/domain/entity/user/user_entity.dart';
 import 'package:flutter_bloc_template/ui/profile/pages/edit_profile/bloc/edit_profile_state.dart';
 import 'package:flutter_bloc_template/ui/profile/pages/edit_profile/components/edit_profile_gender_widget.dart';

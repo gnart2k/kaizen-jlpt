@@ -8,7 +8,7 @@ class SplashPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CommonScaffold(
+    return const CommonScaffold(
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

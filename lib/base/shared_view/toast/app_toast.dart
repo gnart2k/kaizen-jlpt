@@ -116,13 +116,13 @@ class CustomSnackBarWidget extends StatefulWidget {
   final ToastStatus status;
 
   const CustomSnackBarWidget({
-    Key? key,
+    super.key,
     required this.message,
     this.onCloseClick,
     this.icon,
     this.iconWithDecoration,
     this.status = ToastStatus.info,
-  }) : super(key: key);
+  });
 
   @override
   CustomSnackBarWidgetState createState() => CustomSnackBarWidgetState();
@@ -165,7 +165,7 @@ OverlayEntry? _previousEntry;
 
 class _TopSnackBar extends StatefulWidget {
   const _TopSnackBar({
-    Key? key,
+    super.key,
     required this.child,
     required this.onDismissed,
     required this.animationDuration,
@@ -179,7 +179,7 @@ class _TopSnackBar extends StatefulWidget {
     this.persistent = false,
     this.onCreateAnimationController,
     this.dismissType = DismissType.onSwipe,
-  }) : super(key: key);
+  });
 
   final Widget child;
   final VoidCallback onDismissed;

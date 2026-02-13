@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc_template/base/bloc/base_bloc/base_bloc.dart';
-import 'package:flutter_bloc_template/base/use_case/base_use_case.dart';
 import 'package:flutter_bloc_template/domain/entity/user/user_entity.dart';
 import 'package:flutter_bloc_template/domain/use_case/user/fetch_profile_use_case.dart';
 import 'package:flutter_bloc_template/ui/profile/pages/edit_profile/bloc/edit_profile_event.dart';

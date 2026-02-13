@@ -23,7 +23,7 @@ class _TransactionPageState extends State<TransactionPage> {
         leadingIcon: LeadingIcon.none,
         centerTitle: false,
       ),
-      body: SingleChildScrollView(
+      body: const SingleChildScrollView(
         padding: EdgeInsets.all(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

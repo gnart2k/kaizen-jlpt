@@ -73,19 +73,19 @@ extension GetItInjectableX on _i174.GetIt {
       environment,
       environmentFilter,
     );
+    gh.factory<_i919.LoginBloc>(() => _i919.LoginBloc());
     gh.factory<_i792.CourseListBloc>(() => _i792.CourseListBloc());
     gh.factory<_i494.SettingNotificationBloc>(
         () => _i494.SettingNotificationBloc());
-    gh.factory<_i919.LoginBloc>(() => _i919.LoginBloc());
     gh.factory<_i839.LoadAppConfigUseCase>(() => _i839.LoadAppConfigUseCase());
     gh.factory<_i92.LogoutUseCase>(() => _i92.LogoutUseCase());
     gh.lazySingleton<_i502.AppRouter>(() => _i502.AppRouter());
-    gh.lazySingleton<_i417.CourseService>(
-        () => _i417.CourseService(gh<_i361.Dio>()));
     gh.lazySingleton<_i762.AuthService>(
         () => _i762.AuthService(gh<_i361.Dio>()));
     gh.lazySingleton<_i867.UserService>(
         () => _i867.UserService(gh<_i361.Dio>()));
+    gh.lazySingleton<_i417.CourseService>(
+        () => _i417.CourseService(gh<_i361.Dio>()));
     gh.lazySingleton<_i355.AccessTokenInterceptor>(
         () => _i355.AccessTokenInterceptor(gh<_i906.AppSharedPreferences>()));
     gh.factory<_i63.CommonBloc>(
@@ -109,28 +109,28 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i360.ListenUserProfileStreamUseCase(gh<_i575.UserRepo>()));
     gh.factory<_i924.LoginUseCase>(
         () => _i924.LoginUseCase(gh<_i623.AuthRepo>()));
-    gh.factory<_i974.FetchPromoteListUseCase>(
-        () => _i974.FetchPromoteListUseCase(gh<_i492.CourseRepo>()));
-    gh.factory<_i954.ToggleFavouriteCourseUseCase>(
-        () => _i954.ToggleFavouriteCourseUseCase(gh<_i492.CourseRepo>()));
+    gh.factory<_i430.FetchLessonListFromCourseIdUseCase>(
+        () => _i430.FetchLessonListFromCourseIdUseCase(gh<_i492.CourseRepo>()));
     gh.factory<_i399.WatchFavoriteCourseStreamUseCase>(
         () => _i399.WatchFavoriteCourseStreamUseCase(gh<_i492.CourseRepo>()));
     gh.factory<_i1026.FetchCategoryListUseCase>(
         () => _i1026.FetchCategoryListUseCase(gh<_i492.CourseRepo>()));
-    gh.factory<_i280.FetchMostPopularCourseUseCase>(
-        () => _i280.FetchMostPopularCourseUseCase(gh<_i492.CourseRepo>()));
-    gh.factory<_i627.FetchSearchSuggestionListUseCase>(
-        () => _i627.FetchSearchSuggestionListUseCase(gh<_i492.CourseRepo>()));
     gh.factory<_i408.FetchReviewListFromCourseIdUseCase>(
         () => _i408.FetchReviewListFromCourseIdUseCase(gh<_i492.CourseRepo>()));
-    gh.factory<_i430.FetchLessonListFromCourseIdUseCase>(
-        () => _i430.FetchLessonListFromCourseIdUseCase(gh<_i492.CourseRepo>()));
+    gh.factory<_i193.FetchTopMentorListUseCase>(
+        () => _i193.FetchTopMentorListUseCase(gh<_i492.CourseRepo>()));
     gh.factory<_i538.FetchCourseDetailUseCase>(
         () => _i538.FetchCourseDetailUseCase(gh<_i492.CourseRepo>()));
     gh.factory<_i141.FetchSearchHistoryListUseCase>(
         () => _i141.FetchSearchHistoryListUseCase(gh<_i492.CourseRepo>()));
-    gh.factory<_i193.FetchTopMentorListUseCase>(
-        () => _i193.FetchTopMentorListUseCase(gh<_i492.CourseRepo>()));
+    gh.factory<_i974.FetchPromoteListUseCase>(
+        () => _i974.FetchPromoteListUseCase(gh<_i492.CourseRepo>()));
+    gh.factory<_i627.FetchSearchSuggestionListUseCase>(
+        () => _i627.FetchSearchSuggestionListUseCase(gh<_i492.CourseRepo>()));
+    gh.factory<_i954.ToggleFavouriteCourseUseCase>(
+        () => _i954.ToggleFavouriteCourseUseCase(gh<_i492.CourseRepo>()));
+    gh.factory<_i280.FetchMostPopularCourseUseCase>(
+        () => _i280.FetchMostPopularCourseUseCase(gh<_i492.CourseRepo>()));
     gh.factory<_i702.HomeSearchBloc>(() => _i702.HomeSearchBloc(
           gh<_i627.FetchSearchSuggestionListUseCase>(),
           gh<_i141.FetchSearchHistoryListUseCase>(),

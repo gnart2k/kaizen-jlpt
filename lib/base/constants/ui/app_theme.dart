@@ -10,7 +10,7 @@ abstract final class AppTheme {
   static ThemeData get light => ThemeData(
       useMaterial3: true,
       fontFamily: fontFamily,
-      tabBarTheme: TabBarTheme(
+      tabBarTheme: TabBarThemeData(
           indicatorColor: AppColors.current.primary500,
           indicatorSize: TabBarIndicatorSize.tab,
           labelStyle: AppTextStyles.bodyXLargeSemiBold.copyWith(color: AppColors.current.primary500),
