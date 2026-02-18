@@ -31,5 +31,11 @@
     "profile": "Profile",
     "collapse": "Collapse",
     "read_more": "Read more",
-    "edit_profile": "Edit Profile"
+    "edit_profile": "Edit Profile",
+    "choose_exam": "Choose Exam",
+    "choose_exam_desc": "Please select the exam you want to prepare for.",
+    "jlpt": "JLPT",
+    "nat_test": "NAT-TEST",
+    "top_j": "TOP-J",
+    "j_test": "J-TEST"
 }

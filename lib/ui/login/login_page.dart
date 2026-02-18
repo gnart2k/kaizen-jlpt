@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc_template/base/constants/ui/app_colors.dart';
 import 'package:flutter_bloc_template/base/shared_view/foundation_state.dart';
-import 'package:flutter_bloc_template/base/shared_view/dialog/app_dialogs.dart';
 import 'package:flutter_bloc_template/navigation/router.gr.dart';
 import 'package:gap/gap.dart';
 
@@ -79,14 +78,20 @@ class _LoginPageState extends FoundationState<LoginPage, LoginBloc> {
             BlocConsumer<LoginBloc, LoginState>(
               listener: (context, state) {
                 if (state.error != null) {
-                  AppDialogs.showPopup(
-                    context,
-                    child: Text(state.error.toString()),
-                  );
+                  // AppDialogs.showPopup(
+                  //   context,
+                  //   child: Text(state.error.toString()),
+                  // );
                 }else if(state.isSuccess){
-                  context.router.replaceAll([
-                    const HomeRoute(),
-                  ]);
+                  if (state.isFirstTime) {
+                    context.router.replaceAll([
+                      const ChooseExamRoute(),
+                    ]);
+                  } else {
+                    context.router.replaceAll([
+                      const MainRoute(),
+                    ]);
+                  }
                 }
               },
               builder: (context, state) {

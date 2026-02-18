@@ -48,9 +48,11 @@ import '../domain/use_case/course/toggle_favourite_course_use_case.dart'
     as _i954;
 import '../domain/use_case/course/watch_favorite_course_stream_use_case.dart'
     as _i399;
+import '../domain/use_case/user/fetch_language_exams_use_case.dart' as _i848;
 import '../domain/use_case/user/fetch_profile_use_case.dart' as _i79;
 import '../domain/use_case/user/listen_user_profile_stream_use_case.dart'
     as _i360;
+import '../domain/use_case/user/update_exam_use_case.dart' as _i445;
 import '../navigation/app_navigator_impl.dart' as _i285;
 import '../navigation/router.dart' as _i502;
 import '../ui/course/page/course_detail/bloc/course_detail_bloc.dart' as _i942;
@@ -58,6 +60,7 @@ import '../ui/course/page/course_list/bloc/course_list_bloc.dart' as _i792;
 import '../ui/home/bloc/home_bloc.dart' as _i401;
 import '../ui/home/page/home_search/bloc/home_search_bloc.dart' as _i702;
 import '../ui/login/bloc/login_bloc.dart' as _i919;
+import '../ui/onboarding/choose_exam/bloc/choose_exam_bloc.dart' as _i349;
 import '../ui/profile/pages/edit_profile/bloc/edit_profile_bloc.dart' as _i90;
 import '../ui/profile/pages/setting_notification/bloc/setting_notification_bloc.dart'
     as _i494;
@@ -73,19 +76,19 @@ extension GetItInjectableX on _i174.GetIt {
       environment,
       environmentFilter,
     );
-    gh.factory<_i919.LoginBloc>(() => _i919.LoginBloc());
     gh.factory<_i792.CourseListBloc>(() => _i792.CourseListBloc());
     gh.factory<_i494.SettingNotificationBloc>(
         () => _i494.SettingNotificationBloc());
+    gh.factory<_i919.LoginBloc>(() => _i919.LoginBloc());
     gh.factory<_i839.LoadAppConfigUseCase>(() => _i839.LoadAppConfigUseCase());
     gh.factory<_i92.LogoutUseCase>(() => _i92.LogoutUseCase());
     gh.lazySingleton<_i502.AppRouter>(() => _i502.AppRouter());
+    gh.lazySingleton<_i417.CourseService>(
+        () => _i417.CourseService(gh<_i361.Dio>()));
     gh.lazySingleton<_i762.AuthService>(
         () => _i762.AuthService(gh<_i361.Dio>()));
     gh.lazySingleton<_i867.UserService>(
         () => _i867.UserService(gh<_i361.Dio>()));
-    gh.lazySingleton<_i417.CourseService>(
-        () => _i417.CourseService(gh<_i361.Dio>()));
     gh.lazySingleton<_i355.AccessTokenInterceptor>(
         () => _i355.AccessTokenInterceptor(gh<_i906.AppSharedPreferences>()));
     gh.factory<_i63.CommonBloc>(
@@ -109,28 +112,32 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i360.ListenUserProfileStreamUseCase(gh<_i575.UserRepo>()));
     gh.factory<_i924.LoginUseCase>(
         () => _i924.LoginUseCase(gh<_i623.AuthRepo>()));
-    gh.factory<_i430.FetchLessonListFromCourseIdUseCase>(
-        () => _i430.FetchLessonListFromCourseIdUseCase(gh<_i492.CourseRepo>()));
+    gh.factory<_i974.FetchPromoteListUseCase>(
+        () => _i974.FetchPromoteListUseCase(gh<_i492.CourseRepo>()));
+    gh.factory<_i954.ToggleFavouriteCourseUseCase>(
+        () => _i954.ToggleFavouriteCourseUseCase(gh<_i492.CourseRepo>()));
     gh.factory<_i399.WatchFavoriteCourseStreamUseCase>(
         () => _i399.WatchFavoriteCourseStreamUseCase(gh<_i492.CourseRepo>()));
     gh.factory<_i1026.FetchCategoryListUseCase>(
         () => _i1026.FetchCategoryListUseCase(gh<_i492.CourseRepo>()));
+    gh.factory<_i280.FetchMostPopularCourseUseCase>(
+        () => _i280.FetchMostPopularCourseUseCase(gh<_i492.CourseRepo>()));
+    gh.factory<_i627.FetchSearchSuggestionListUseCase>(
+        () => _i627.FetchSearchSuggestionListUseCase(gh<_i492.CourseRepo>()));
     gh.factory<_i408.FetchReviewListFromCourseIdUseCase>(
         () => _i408.FetchReviewListFromCourseIdUseCase(gh<_i492.CourseRepo>()));
-    gh.factory<_i193.FetchTopMentorListUseCase>(
-        () => _i193.FetchTopMentorListUseCase(gh<_i492.CourseRepo>()));
+    gh.factory<_i430.FetchLessonListFromCourseIdUseCase>(
+        () => _i430.FetchLessonListFromCourseIdUseCase(gh<_i492.CourseRepo>()));
     gh.factory<_i538.FetchCourseDetailUseCase>(
         () => _i538.FetchCourseDetailUseCase(gh<_i492.CourseRepo>()));
     gh.factory<_i141.FetchSearchHistoryListUseCase>(
         () => _i141.FetchSearchHistoryListUseCase(gh<_i492.CourseRepo>()));
-    gh.factory<_i974.FetchPromoteListUseCase>(
-        () => _i974.FetchPromoteListUseCase(gh<_i492.CourseRepo>()));
-    gh.factory<_i627.FetchSearchSuggestionListUseCase>(
-        () => _i627.FetchSearchSuggestionListUseCase(gh<_i492.CourseRepo>()));
-    gh.factory<_i954.ToggleFavouriteCourseUseCase>(
-        () => _i954.ToggleFavouriteCourseUseCase(gh<_i492.CourseRepo>()));
-    gh.factory<_i280.FetchMostPopularCourseUseCase>(
-        () => _i280.FetchMostPopularCourseUseCase(gh<_i492.CourseRepo>()));
+    gh.factory<_i193.FetchTopMentorListUseCase>(
+        () => _i193.FetchTopMentorListUseCase(gh<_i492.CourseRepo>()));
+    gh.factory<_i445.UpdateExamUseCase>(
+        () => _i445.UpdateExamUseCase(gh<_i575.UserRepo>()));
+    gh.factory<_i848.FetchLanguageExamsUseCase>(
+        () => _i848.FetchLanguageExamsUseCase(gh<_i575.UserRepo>()));
     gh.factory<_i702.HomeSearchBloc>(() => _i702.HomeSearchBloc(
           gh<_i627.FetchSearchSuggestionListUseCase>(),
           gh<_i141.FetchSearchHistoryListUseCase>(),
@@ -145,6 +152,10 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i193.FetchTopMentorListUseCase>(),
           gh<_i1026.FetchCategoryListUseCase>(),
           gh<_i954.ToggleFavouriteCourseUseCase>(),
+        ));
+    gh.factory<_i349.ChooseExamBloc>(() => _i349.ChooseExamBloc(
+          gh<_i445.UpdateExamUseCase>(),
+          gh<_i848.FetchLanguageExamsUseCase>(),
         ));
     gh.factory<_i942.CourseDetailBloc>(() => _i942.CourseDetailBloc(
           gh<_i538.FetchCourseDetailUseCase>(),

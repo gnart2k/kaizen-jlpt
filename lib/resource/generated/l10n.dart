@@ -369,6 +369,66 @@ class S {
       args: [],
     );
   }
+
+  /// `Choose Exam`
+  String get choose_exam {
+    return Intl.message(
+      'Choose Exam',
+      name: 'choose_exam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select the exam you want to prepare for.`
+  String get choose_exam_desc {
+    return Intl.message(
+      'Please select the exam you want to prepare for.',
+      name: 'choose_exam_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `JLPT`
+  String get jlpt {
+    return Intl.message(
+      'JLPT',
+      name: 'jlpt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `NAT-TEST`
+  String get nat_test {
+    return Intl.message(
+      'NAT-TEST',
+      name: 'nat_test',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `TOP-J`
+  String get top_j {
+    return Intl.message(
+      'TOP-J',
+      name: 'top_j',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `J-TEST`
+  String get j_test {
+    return Intl.message(
+      'J-TEST',
+      name: 'j_test',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

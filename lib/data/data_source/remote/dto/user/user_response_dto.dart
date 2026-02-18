@@ -22,6 +22,8 @@ class UserResponseDto {
   String? location;
   @JsonKey(name: "role")
   String? role;
+  @JsonKey(name: "examType")
+  String? examType;
 
   UserResponseDto({
     this.id,
@@ -33,6 +35,7 @@ class UserResponseDto {
     this.birthday,
     this.location,
     this.role,
+    this.examType,
   });
 
   factory UserResponseDto.fromJson(Map<String, dynamic> json) => _$UserResponseDtoFromJson(json);

@@ -7,6 +7,7 @@ import 'package:flutter_bloc_template/di/di.dart';
 import 'package:flutter_bloc_template/domain/entity/user/user_entity.dart';
 import 'package:flutter_bloc_template/domain/use_case/user/listen_user_profile_stream_use_case.dart';
 import 'package:flutter_bloc_template/resource/generated/assets.gen.dart';
+import 'package:flutter_bloc_template/ui/home/components/exam_selector_widget.dart';
 import 'package:gap/gap.dart';
 
 class HomeAppBarWidget extends StatelessWidget implements PreferredSizeWidget {
@@ -47,6 +48,8 @@ class HomeAppBarWidget extends StatelessWidget implements PreferredSizeWidget {
               const Gap(16),
               Row(
                 children: [
+                  const ExamSelectorWidget(),
+                  const Gap(12),
                   CircleAvatar(
                     backgroundColor: Colors.transparent,
                     child: Assets.icons.notificationCurved.svg(),

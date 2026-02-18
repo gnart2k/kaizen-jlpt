@@ -16,6 +16,7 @@ class AppRouter extends RootStackRouter {
           guards: [AuthGuard(SL.get<LoadAppConfigUseCase>())],
         ),
         AutoRoute(page: OnboardingRoute.page),
+        AutoRoute(page: ChooseExamRoute.page),
         AutoRoute(page: MainRoute.page),
         AutoRoute(page: LetInRoute.page),
         AutoRoute(page: LoginRoute.page),

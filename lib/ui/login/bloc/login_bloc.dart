@@ -55,15 +55,25 @@ class LoginBloc extends BaseBloc<LoginEvent, LoginState> {
           isSuccess: false,
         ));
 
-        await Supabase.instance.client.auth.signInWithPassword(
+        final authResponse = await Supabase.instance.client.auth.signInWithPassword(
           email: state.email,
           password: state.password,
         );
+
+        // Fetch selected exam to check if oncology onboarding is needed
+        final selectedExam = await Supabase.instance.client
+            .from('user_selected_exams')
+            .select('exam_id')
+            .eq('user_id', authResponse.user!.id)
+            .maybeSingle();
+
+        final bool isFirstTime = selectedExam == null;
 
         // ✅ emit success so UI can redirect
         emit(state.copyWith(
           isLoading: false,
           isSuccess: true,
+          isFirstTime: isFirstTime,
         ));
       },
       onError: (error) {

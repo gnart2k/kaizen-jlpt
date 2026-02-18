@@ -13,6 +13,7 @@ abstract final class UserMapper {
       birthday: dto?.birthday ?? DateTime.now(),
       location: dto?.location ?? '',
       role: dto?.role ?? '',
+      examType: dto?.examType ?? '',
     );
   }
 }

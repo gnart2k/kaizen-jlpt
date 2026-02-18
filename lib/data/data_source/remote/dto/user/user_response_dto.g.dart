@@ -19,6 +19,7 @@ UserResponseDto _$UserResponseDtoFromJson(Map<String, dynamic> json) =>
           : DateTime.parse(json['birthday'] as String),
       location: json['location'] as String?,
       role: json['role'] as String?,
+      examType: json['examType'] as String?,
     );
 
 Map<String, dynamic> _$UserResponseDtoToJson(UserResponseDto instance) =>
@@ -32,4 +33,5 @@ Map<String, dynamic> _$UserResponseDtoToJson(UserResponseDto instance) =>
       'birthday': instance.birthday?.toIso8601String(),
       'location': instance.location,
       'role': instance.role,
+      'examType': instance.examType,
     };

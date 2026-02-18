@@ -27,6 +27,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "already_have_an_account":
             MessageLookupByLibrary.simpleMessage("Already have an account?"),
         "apple": MessageLookupByLibrary.simpleMessage("Apple"),
+        "choose_exam": MessageLookupByLibrary.simpleMessage("Choose Exam"),
+        "choose_exam_desc": MessageLookupByLibrary.simpleMessage(
+            "Please select the exam you want to prepare for."),
         "collapse": MessageLookupByLibrary.simpleMessage("Collapse"),
         "continue_with": m0,
         "create_ur_account":
@@ -43,10 +46,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "greeting": MessageLookupByLibrary.simpleMessage("Hello"),
         "home": MessageLookupByLibrary.simpleMessage("Home"),
         "inbox": MessageLookupByLibrary.simpleMessage("Inbox"),
+        "j_test": MessageLookupByLibrary.simpleMessage("J-TEST"),
+        "jlpt": MessageLookupByLibrary.simpleMessage("JLPT"),
         "lets_you_in": MessageLookupByLibrary.simpleMessage("Let\'s you in"),
         "login_to_ur_account":
             MessageLookupByLibrary.simpleMessage("Login to your\nAccount"),
         "my_course": MessageLookupByLibrary.simpleMessage("My Course"),
+        "nat_test": MessageLookupByLibrary.simpleMessage("NAT-TEST"),
         "next": MessageLookupByLibrary.simpleMessage("Next"),
         "onboarding_1_title": MessageLookupByLibrary.simpleMessage(
             "We provide the best learning courses & great mentors!"),
@@ -65,6 +71,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "sign_in_with_password":
             MessageLookupByLibrary.simpleMessage("Sign in with password"),
         "sign_up": MessageLookupByLibrary.simpleMessage("Sign up"),
+        "top_j": MessageLookupByLibrary.simpleMessage("TOP-J"),
         "transaction": MessageLookupByLibrary.simpleMessage("Transaction")
       };
 }

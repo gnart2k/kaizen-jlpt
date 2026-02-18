@@ -6,13 +6,15 @@ class LoginState extends BaseState {
   final bool isLoading;
   final Object? error;
   final bool isSuccess;
+  final bool isFirstTime;
 
   LoginState({
     this.email = '',
     this.password = '',
     this.isLoading = false,
     this.error,
-    this.isSuccess = false
+    this.isSuccess = false,
+    this.isFirstTime = false,
   });
 
   LoginState copyWith({
@@ -21,6 +23,7 @@ class LoginState extends BaseState {
     bool? isLoading,
     Object? error,
     bool? isSuccess,
+    bool? isFirstTime,
   }) {
     return LoginState(
       email: email ?? this.email,
@@ -28,9 +31,10 @@ class LoginState extends BaseState {
       isLoading: isLoading ?? this.isLoading,
       error: error ?? this.error,
       isSuccess: isSuccess ?? this.isSuccess,
+      isFirstTime: isFirstTime ?? this.isFirstTime,
     );
   }
 
   @override
-  List<Object?> get props => [email, password, isLoading, error, isSuccess];
+  List<Object?> get props => [email, password, isLoading, error, isSuccess, isFirstTime];
 }

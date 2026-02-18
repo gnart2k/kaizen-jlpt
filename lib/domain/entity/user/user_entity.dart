@@ -8,6 +8,7 @@ class UserEntity {
   final DateTime birthday;
   final String location;
   final String role;
+  final String examType;
 
   UserEntity({
     required this.id,
@@ -19,6 +20,7 @@ class UserEntity {
     required this.birthday,
     required this.location,
     required this.role,
+    required this.examType,
   });
 
   static UserEntity defaultValue() {
@@ -32,6 +34,7 @@ class UserEntity {
       birthday: DateTime.now(),
       location: '',
       role: '',
+      examType: '',
     );
   }
 }
