@@ -28,8 +28,8 @@ class ChooseExamBloc extends BaseBloc<ChooseExamEvent, ChooseExamState> {
     await runAction(
       onAction: () async {
         emit(state.copyWith(isLoading: true, error: null));
-        // Matched with database case 'ja'
-        final result = await _fetchLanguageExamsUseCase.invoke('ja');
+        // Matched with database case 'jp'
+        final result = await _fetchLanguageExamsUseCase.invoke('jp');
 
         result.when(
           ok: (exams) {

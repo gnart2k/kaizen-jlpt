@@ -25,9 +25,6 @@ class PracticePage extends StatefulWidget {
 
 class _PracticePageState extends FoundationState<PracticePage, PracticeBloc> {
   // Levels and categories are shown based on the user's selected exam.
-  // TODO: Fetch dynamically from the exam's `detail` JSON when backend is ready.
-  static const _jlptLevels = ['N5', 'N4', 'N3', 'N2', 'N1'];
-  static const _categories = ['Vocabulary', 'Grammar', 'Reading', 'Listening'];
   static const _questionCounts = [5, 10, 15, 20];
 
   @override
@@ -65,21 +62,31 @@ class _PracticePageState extends FoundationState<PracticePage, PracticeBloc> {
                 // ── Level ──────────────────────────────────────────────────
                 _sectionLabel('Level'),
                 const Gap(12),
-                _chipGroup(
-                  items: _jlptLevels,
-                  selected: state.selectedLevel,
-                  onTap: (v) => bloc.add(PracticeLevelChangedEvent(v)),
-                ),
+                if (state.isLoading)
+                  const Center(child: CircularProgressIndicator())
+                else if (state.levels.isEmpty)
+                   const Text('No levels available.')
+                else
+                  _chipGroup(
+                    items: state.levels.map((e) => e.name).toList(),
+                    selected: state.selectedLevel,
+                    onTap: (v) => bloc.add(PracticeLevelChangedEvent(v)),
+                  ),
                 const Gap(24),
 
                 // ── Category ───────────────────────────────────────────────
                 _sectionLabel('Category'),
                 const Gap(12),
-                _chipGroup(
-                  items: _categories,
-                  selected: state.selectedCategory,
-                  onTap: (v) => bloc.add(PracticeCategoryChangedEvent(v)),
-                ),
+                if (state.isLoading)
+                  const SizedBox.shrink() // Don't show double loaders
+                else if (state.categories.isEmpty)
+                    const Text('No categories available.')
+                else
+                  _chipGroup(
+                    items: state.categories.map((e) => e.name).toList(),
+                    selected: state.selectedCategory,
+                    onTap: (v) => bloc.add(PracticeCategoryChangedEvent(v)),
+                  ),
                 const Gap(24),
 
                 // ── Question count ─────────────────────────────────────────
@@ -100,9 +107,17 @@ class _PracticePageState extends FoundationState<PracticePage, PracticeBloc> {
                   enable: state.isConfigValid,
                   onPressed: () {
                     if (!state.isConfigValid) return;
+                    
+                    final selectedLevelId = state.levels
+                        .firstWhere((e) => e.name == state.selectedLevel)
+                        .id;
+                    final selectedCategoryId = state.categories
+                        .firstWhere((e) => e.name == state.selectedCategory)
+                        .id;
+
                     AutoRouter.of(context).push(PracticeSessionRoute(
-                      level: state.selectedLevel,
-                      category: state.selectedCategory,
+                      level: selectedLevelId,
+                      category: selectedCategoryId,
                       questionCount: state.questionCount,
                     ));
                   },

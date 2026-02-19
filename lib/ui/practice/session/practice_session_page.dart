@@ -50,8 +50,66 @@ class _PracticeSessionPageState
         if (state.status == PracticeSessionStatus.finished) {
           return _buildResultSummary(context, state);
         }
+        if (state.status == PracticeSessionStatus.initial) {
+          return CommonScaffold(
+            appBar: CommonAppBar(
+              text: 'Loading...',
+              leadingIcon: LeadingIcon.back,
+              onLeadingPressed: () => Navigator.of(context).pop(),
+            ),
+            body: const Center(child: CircularProgressIndicator()),
+          );
+        }
+        if (state.questions.isEmpty) {
+          return _buildNoQuestionsScreen(context);
+        }
         return _buildSessionScaffold(context, state);
       },
+    );
+  }
+
+  Widget _buildNoQuestionsScreen(BuildContext context) {
+    return CommonScaffold(
+      appBar: CommonAppBar(
+        text: 'No Questions Available',
+        leadingIcon: LeadingIcon.back,
+        onLeadingPressed: () => Navigator.of(context).pop(),
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(Dimens.paddingHorizontalLarge),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.inbox_outlined,
+                size: 80,
+                color: AppColors.current.greyscale400,
+              ),
+              const Gap(24),
+              Text(
+                'No questions found',
+                style: AppTextStyles.h5Bold,
+                textAlign: TextAlign.center,
+              ),
+              const Gap(12),
+              Text(
+                'There are no questions available for the selected level and category. Please try different options.',
+                style: AppTextStyles.bodyLargeRegular.copyWith(
+                  color: AppColors.current.greyscale600,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const Gap(32),
+              CommonButton(
+                title: 'Go Back',
+                fullWidth: true,
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -64,8 +122,7 @@ class _PracticeSessionPageState
 
     return CommonScaffold(
       appBar: CommonAppBar(
-        text:
-            'Question ${state.currentIndex + 1} / ${state.questions.length}',
+        text: 'Question ${state.currentIndex + 1} / ${state.questions.length}',
         leadingIcon: LeadingIcon.back,
         onLeadingPressed: () {
           bloc.add(PracticeSessionEndedEvent());
@@ -84,8 +141,8 @@ class _PracticeSessionPageState
         ],
       ),
       body: Padding(
-        padding:
-            const EdgeInsets.symmetric(horizontal: Dimens.paddingHorizontalLarge),
+        padding: const EdgeInsets.symmetric(
+            horizontal: Dimens.paddingHorizontalLarge),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -226,7 +283,8 @@ class _PracticeSessionPageState
             Expanded(
               child: Text(
                 question.options[index],
-                style: AppTextStyles.bodyLargeRegular.copyWith(color: textColor),
+                style:
+                    AppTextStyles.bodyLargeRegular.copyWith(color: textColor),
               ),
             ),
             if (isSubmitted && isCorrect)
@@ -277,8 +335,8 @@ class _PracticeSessionPageState
         leadingIcon: LeadingIcon.back,
       ),
       body: Padding(
-        padding:
-            const EdgeInsets.symmetric(horizontal: Dimens.paddingHorizontalLarge),
+        padding: const EdgeInsets.symmetric(
+            horizontal: Dimens.paddingHorizontalLarge),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

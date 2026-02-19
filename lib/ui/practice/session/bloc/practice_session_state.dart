@@ -2,18 +2,20 @@ import '../../../../base/bloc/base_bloc/base_state.dart';
 
 /// A single practice question (mocked for now).
 class PracticeQuestion {
+  final String id;
   final String question;
   final List<String> options;
   final int correctIndex;
 
   PracticeQuestion({
+    required this.id,
     required this.question,
     required this.options,
     required this.correctIndex,
   });
 }
 
-enum PracticeSessionStatus { answering, showingResult, finished }
+enum PracticeSessionStatus { initial, answering, showingResult, finished }
 
 class PracticeSessionState extends BaseState {
   final List<PracticeQuestion> questions;
@@ -22,14 +24,16 @@ class PracticeSessionState extends BaseState {
   final PracticeSessionStatus status;
   final int correctCount;
   final bool isLoading;
+  final String? errorMessage;
 
   PracticeSessionState({
     this.questions = const [],
     this.currentIndex = 0,
     this.selectedAnswerIndex,
-    this.status = PracticeSessionStatus.answering,
+    this.status = PracticeSessionStatus.initial,
     this.correctCount = 0,
     this.isLoading = false,
+    this.errorMessage,
   });
 
   PracticeQuestion? get currentQuestion =>
@@ -52,19 +56,30 @@ class PracticeSessionState extends BaseState {
     PracticeSessionStatus? status,
     int? correctCount,
     bool? isLoading,
+    String? errorMessage,
+    bool clearError = false,
   }) {
     return PracticeSessionState(
       questions: questions ?? this.questions,
       currentIndex: currentIndex ?? this.currentIndex,
-      selectedAnswerIndex:
-          clearSelectedAnswer ? null : (selectedAnswerIndex ?? this.selectedAnswerIndex),
+      selectedAnswerIndex: clearSelectedAnswer
+          ? null
+          : (selectedAnswerIndex ?? this.selectedAnswerIndex),
       status: status ?? this.status,
       correctCount: correctCount ?? this.correctCount,
       isLoading: isLoading ?? this.isLoading,
+      errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
     );
   }
 
   @override
-  List<Object?> get props =>
-      [questions, currentIndex, selectedAnswerIndex, status, correctCount, isLoading];
+  List<Object?> get props => [
+        questions,
+        currentIndex,
+        selectedAnswerIndex,
+        status,
+        correctCount,
+        isLoading,
+        errorMessage,
+      ];
 }

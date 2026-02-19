@@ -23,9 +23,13 @@ import '../data/network/interceptors/access_token_interceptor.dart' as _i355;
 import '../data/network/interceptors/refresh_token_interceptor.dart' as _i746;
 import '../data/repo_impl/auth_repo_impl.dart' as _i183;
 import '../data/repo_impl/course_repo_impl.dart' as _i396;
+import '../data/repo_impl/exam_repo_impl.dart' as _i904;
+import '../data/repo_impl/question_repo_impl.dart' as _i377;
 import '../data/repo_impl/user_repo_impl.dart' as _i1027;
 import '../domain/repo/auth_repo.dart' as _i623;
 import '../domain/repo/course_repo.dart' as _i492;
+import '../domain/repo/exam_repo.dart' as _i546;
+import '../domain/repo/question_repo.dart' as _i893;
 import '../domain/repo/user_repo.dart' as _i575;
 import '../domain/use_case/auth/login_use_case.dart' as _i924;
 import '../domain/use_case/auth/logout_use_case.dart' as _i92;
@@ -85,9 +89,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i919.LoginBloc>(() => _i919.LoginBloc());
     gh.factory<_i839.LoadAppConfigUseCase>(() => _i839.LoadAppConfigUseCase());
     gh.factory<_i92.LogoutUseCase>(() => _i92.LogoutUseCase());
-    gh.factory<_i923.PracticeBloc>(() => _i923.PracticeBloc());
-    gh.factory<_i648.PracticeSessionBloc>(() => _i648.PracticeSessionBloc());
     gh.lazySingleton<_i502.AppRouter>(() => _i502.AppRouter());
+    gh.lazySingleton<_i546.ExamRepo>(() => _i904.ExamRepoImpl());
     gh.lazySingleton<_i417.CourseService>(
         () => _i417.CourseService(gh<_i361.Dio>()));
     gh.lazySingleton<_i762.AuthService>(
@@ -97,8 +100,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i575.UserRepo>(() => _i1027.UserRepoImpl());
     gh.lazySingleton<_i355.AccessTokenInterceptor>(
         () => _i355.AccessTokenInterceptor(gh<_i906.AppSharedPreferences>()));
+    gh.lazySingleton<_i893.QuestionRepo>(() => _i377.QuestionRepoImpl());
     gh.factory<_i63.CommonBloc>(
         () => _i63.CommonBloc(gh<_i92.LogoutUseCase>()));
+    gh.factory<_i923.PracticeBloc>(() => _i923.PracticeBloc(
+          gh<_i546.ExamRepo>(),
+          gh<_i575.UserRepo>(),
+        ));
     gh.lazySingleton<_i623.AuthRepo>(
         () => _i183.AuthRepoImpl(gh<_i762.AuthService>()));
     gh.lazySingleton<_i414.AppNavigator>(
@@ -109,6 +117,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i848.FetchLanguageExamsUseCase(gh<_i575.UserRepo>()));
     gh.factory<_i525.FetchCurrentExamUseCase>(
         () => _i525.FetchCurrentExamUseCase(gh<_i575.UserRepo>()));
+    gh.factory<_i648.PracticeSessionBloc>(
+        () => _i648.PracticeSessionBloc(gh<_i893.QuestionRepo>()));
     gh.lazySingleton<_i746.RefreshTokenInterceptor>(
         () => _i746.RefreshTokenInterceptor(
               gh<_i906.AppSharedPreferences>(),

@@ -35,7 +35,7 @@ class _ExamSelectorWidgetState extends State<ExamSelectorWidget> {
     setState(() => _isLoading = true);
 
     final results = await Future.wait([
-      SL.get<FetchLanguageExamsUseCase>().invoke('ja'),
+      SL.get<FetchLanguageExamsUseCase>().invoke('jp'),
       SL.get<FetchCurrentExamUseCase>().invoke(null),
     ]);
 
@@ -194,7 +194,7 @@ class _ExamSelectorWidgetState extends State<ExamSelectorWidget> {
         id: '',
         name: 'Select',
         description: '',
-        languageCode: 'ja',
+        languageCode: 'jp',
       ),
     );
 
