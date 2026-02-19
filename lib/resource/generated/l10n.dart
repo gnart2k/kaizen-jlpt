@@ -300,11 +300,11 @@ class S {
     );
   }
 
-  /// `My Course`
-  String get my_course {
+  /// `Practice`
+  String get practice {
     return Intl.message(
-      'My Course',
-      name: 'my_course',
+      'Practice',
+      name: 'practice',
       desc: '',
       args: [],
     );

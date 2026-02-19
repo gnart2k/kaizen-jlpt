@@ -2,17 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc_template/base/constants/ui/app_colors.dart';
 import 'package:flutter_bloc_template/base/constants/ui/app_text_styles.dart';
 import 'package:flutter_bloc_template/di/di.dart';
-import 'package:flutter_bloc_template/domain/entity/user/language_exam_entity.dart';
+import 'package:flutter_bloc_template/domain/entity/user/exam_entity.dart';
+import 'package:flutter_bloc_template/domain/use_case/user/fetch_current_exam_use_case.dart';
 import 'package:flutter_bloc_template/domain/use_case/user/fetch_language_exams_use_case.dart';
 import 'package:flutter_bloc_template/domain/use_case/user/update_exam_use_case.dart';
 
 class ExamSelectorWidget extends StatefulWidget {
-  final String? currentExamId;
   final VoidCallback? onExamChanged;
 
   const ExamSelectorWidget({
     super.key,
-    this.currentExamId,
     this.onExamChanged,
   });
 
@@ -21,35 +20,48 @@ class ExamSelectorWidget extends StatefulWidget {
 }
 
 class _ExamSelectorWidgetState extends State<ExamSelectorWidget> {
-  List<LanguageExamEntity> _exams = [];
-  bool _isLoading = false;
+  List<ExamEntity> _exams = [];
+  bool _isLoading = true;
   String? _selectedExamId;
 
   @override
   void initState() {
     super.initState();
-    _selectedExamId = widget.currentExamId;
-    _loadExams();
+    _loadData();
   }
 
-  Future<void> _loadExams() async {
+  /// Fetch both the exam list and the user's current selection in parallel.
+  Future<void> _loadData() async {
     setState(() => _isLoading = true);
-    final result = await SL.get<FetchLanguageExamsUseCase>().invoke('ja');
-    result.when(
-      ok: (exams) {
-        if (mounted) {
-          setState(() {
-            _exams = exams ?? [];
-            _isLoading = false;
-          });
-        }
-      },
-      failure: (error) {
-        if (mounted) {
-          setState(() => _isLoading = false);
-        }
-      },
+
+    final results = await Future.wait([
+      SL.get<FetchLanguageExamsUseCase>().invoke('ja'),
+      SL.get<FetchCurrentExamUseCase>().invoke(null),
+    ]);
+
+    if (!mounted) return;
+
+    final examsResult = results[0];
+    final currentExamResult = results[1];
+
+    String? selectedId;
+    List<ExamEntity> exams = [];
+
+    examsResult.when(
+      ok: (data) => exams = (data as List<ExamEntity>?) ?? [],
+      failure: (_) {},
     );
+
+    currentExamResult.when(
+      ok: (data) => selectedId = data as String?,
+      failure: (_) {},
+    );
+
+    setState(() {
+      _exams = exams;
+      _selectedExamId = selectedId;
+      _isLoading = false;
+    });
   }
 
   Future<void> _changeExam(String examId) async {
@@ -81,93 +93,109 @@ class _ExamSelectorWidgetState extends State<ExamSelectorWidget> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (context) {
-        return Container(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Select Exam',
-                style: AppTextStyles.h4Bold,
-              ),
-              const SizedBox(height: 16),
-              if (_isLoading)
-                const Center(child: CircularProgressIndicator())
-              else
-                ..._exams.map((exam) {
-                  final isSelected = exam.id == _selectedExamId;
-                  return InkWell(
-                    onTap: () => _changeExam(exam.id),
-                    child: Container(
-                      margin: const EdgeInsets.only(bottom: 12),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: isSelected
-                              ? AppColors.current.primary500
-                              : Colors.grey.shade300,
-                          width: 2,
-                        ),
-                        color: isSelected
-                            ? AppColors.current.primary500.withOpacity(0.1)
-                            : Colors.transparent,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                exam.name,
-                                style: AppTextStyles.bodyLargeBold.copyWith(
-                                  color: isSelected ? AppColors.current.primary500 : null,
-                                ),
-                              ),
-                              if (exam.description.isNotEmpty)
-                                Text(
-                                  exam.description,
-                                  style: AppTextStyles.bodySmallRegular,
-                                ),
-                            ],
+      // Use StatefulBuilder so the bottom sheet reflects selection changes live.
+      builder: (context) => StatefulBuilder(
+        builder: (context, setSheetState) {
+          return Container(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Select Exam', style: AppTextStyles.h4Bold),
+                const SizedBox(height: 16),
+                if (_isLoading)
+                  const Center(child: CircularProgressIndicator())
+                else
+                  ..._exams.map((exam) {
+                    final isSelected = exam.id == _selectedExamId;
+                    return InkWell(
+                      onTap: () async {
+                        setSheetState(() => _selectedExamId = exam.id);
+                        await _changeExam(exam.id);
+                      },
+                      child: Container(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: isSelected
+                                ? AppColors.current.primary500
+                                : Colors.grey.shade300,
+                            width: 2,
                           ),
-                          if (isSelected)
-                            Icon(Icons.check_circle, color: AppColors.current.primary500)
-                          else
-                            const Icon(Icons.circle_outlined,
-                                color: Colors.grey),
-                        ],
+                          color: isSelected
+                              ? AppColors.current.primary500.withOpacity(0.1)
+                              : Colors.transparent,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  exam.name,
+                                  style: AppTextStyles.bodyLargeBold.copyWith(
+                                    color: isSelected
+                                        ? AppColors.current.primary500
+                                        : null,
+                                  ),
+                                ),
+                                if (exam.description.isNotEmpty)
+                                  Text(
+                                    exam.description,
+                                    style: AppTextStyles.bodySmallRegular,
+                                  ),
+                              ],
+                            ),
+                            if (isSelected)
+                              Icon(Icons.check_circle,
+                                  color: AppColors.current.primary500)
+                            else
+                              const Icon(Icons.circle_outlined,
+                                  color: Colors.grey),
+                          ],
+                        ),
                       ),
-                    ),
-                  );
-                }).toList(),
-              const SizedBox(height: 16),
-            ],
-          ),
-        );
-      },
+                    );
+                  }).toList(),
+                const SizedBox(height: 16),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_exams.isEmpty && !_isLoading) {
-      return const SizedBox.shrink();
+    if (_isLoading) {
+      return const SizedBox(
+        width: 60,
+        height: 28,
+        child: Center(
+          child: SizedBox(
+            width: 16,
+            height: 16,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ),
+      );
     }
+
+    if (_exams.isEmpty) return const SizedBox.shrink();
 
     final currentExam = _exams.firstWhere(
       (exam) => exam.id == _selectedExamId,
-      orElse: () => _exams.isNotEmpty
-          ? _exams.first
-          : LanguageExamEntity(
-              id: '',
-              name: 'Select',
-              description: '',
-              languageCode: 'ja',
-            ),
+      orElse: () => ExamEntity(
+        id: '',
+        name: 'Select',
+        description: '',
+        languageCode: 'ja',
+      ),
     );
 
     return GestureDetector(

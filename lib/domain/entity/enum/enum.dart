@@ -27,7 +27,7 @@ enum SocialAuthProvider {
 
 enum BottomTab {
   home,
-  myCourse,
+  practice,
   inbox,
   transaction,
   profile;
@@ -35,7 +35,7 @@ enum BottomTab {
   Widget fromWidget([bool enable = false]) {
     final path = switch (this) {
       BottomTab.home => enable ? Assets.icons.homeEnable : Assets.icons.home,
-      BottomTab.myCourse => enable ? Assets.icons.documentEnable : Assets.icons.document,
+      BottomTab.practice => enable ? Assets.icons.documentEnable : Assets.icons.document,
       BottomTab.inbox => enable ? Assets.icons.chatEnable : Assets.icons.chat,
       BottomTab.transaction => enable ? Assets.icons.buyEnable : Assets.icons.buy,
       BottomTab.profile => enable ? Assets.icons.profileEnable : Assets.icons.profile,
@@ -47,7 +47,7 @@ enum BottomTab {
   String fromTitle() {
     return switch (this) {
       BottomTab.home => S.current.home,
-      BottomTab.myCourse => S.current.my_course,
+      BottomTab.practice => S.current.practice,
       BottomTab.inbox => S.current.inbox,
       BottomTab.transaction => S.current.transaction,
       BottomTab.profile => S.current.profile,

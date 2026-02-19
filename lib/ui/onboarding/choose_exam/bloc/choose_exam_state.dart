@@ -1,8 +1,8 @@
-import 'package:flutter_bloc_template/domain/entity/user/language_exam_entity.dart';
+import 'package:flutter_bloc_template/domain/entity/user/exam_entity.dart';
 import '../../../../base/bloc/base_bloc/base_state.dart';
 
 class ChooseExamState extends BaseState {
-  final List<LanguageExamEntity> exams;
+  final List<ExamEntity> exams;
   final String selectedExam;
   final bool isLoading;
   final bool isSuccess;
@@ -17,7 +17,7 @@ class ChooseExamState extends BaseState {
   });
 
   ChooseExamState copyWith({
-    List<LanguageExamEntity>? exams,
+    List<ExamEntity>? exams,
     String? selectedExam,
     bool? isLoading,
     bool? isSuccess,

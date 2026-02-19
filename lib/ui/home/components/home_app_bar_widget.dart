@@ -13,6 +13,13 @@ import 'package:gap/gap.dart';
 class HomeAppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppBarWidget({super.key});
 
+  String _greeting() {
+    final hour = DateTime.now().hour;
+    if (hour < 12) return 'Good Morning 🌤️';
+    if (hour < 17) return 'Good Afternoon ☀️';
+    return 'Good Evening 🌙';
+  }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -24,28 +31,41 @@ class HomeAppBarWidget extends StatelessWidget implements PreferredSizeWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              StreamBuilder<UserEntity>(
-                stream: SL.get<ListenUserProfileStreamUseCase>().invoke(),
-                builder: (_, snapshot) {
-                  final user = snapshot.data ?? UserEntity.defaultValue();
-                  return Row(
-                    children: [
-                      CommonImageView.circle(imageUrl: user.avatar, size: 48),
-                      const Gap(16),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text('Good Morning 👋', style: AppTextStyles.bodyLargeRegular),
-                          Text(user.fullName, style: AppTextStyles.h5Bold),
-                        ],
-                      )
-                    ],
-                  );
-                },
+              Expanded(
+                child: StreamBuilder<UserEntity>(
+                  stream: SL.get<ListenUserProfileStreamUseCase>().invoke(),
+                  builder: (_, snapshot) {
+                    final user = snapshot.data ?? UserEntity.defaultValue();
+                    return Row(
+                      children: [
+                        CommonImageView.circle(imageUrl: user.avatar, size: 48),
+                        const Gap(12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.max,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                _greeting(),
+                                style: AppTextStyles.h5Bold,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              if (user.email.isNotEmpty)
+                                Text(
+                                  user.email,
+                                  style: AppTextStyles.bodySmallRegular,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
               ),
-              const Gap(16),
+              const Gap(8),
               Row(
                 children: [
                   const ExamSelectorWidget(),
@@ -69,5 +89,5 @@ class HomeAppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(76);
+  Size get preferredSize => const Size.fromHeight(88);
 }

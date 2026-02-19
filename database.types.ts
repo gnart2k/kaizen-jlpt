@@ -166,6 +166,7 @@ export type Database = {
           app_id: string
           created_at: string | null
           description: string | null
+          exam_id: string | null
           id: string
           name: string
           parent_id: string | null
@@ -176,6 +177,7 @@ export type Database = {
           app_id: string
           created_at?: string | null
           description?: string | null
+          exam_id?: string | null
           id?: string
           name: string
           parent_id?: string | null
@@ -186,6 +188,7 @@ export type Database = {
           app_id?: string
           created_at?: string | null
           description?: string | null
+          exam_id?: string | null
           id?: string
           name?: string
           parent_id?: string | null
@@ -253,37 +256,43 @@ export type Database = {
       }
       exams: {
         Row: {
-          app_id: string
+          app_id: string | null
           config: Json | null
           created_at: string | null
           created_by: string | null
           description: string | null
+          detail: Json | null
           duration_minutes: number | null
           id: string
+          language_code: string | null
           name: string
           slug: string | null
           total_points: number | null
         }
         Insert: {
-          app_id: string
+          app_id?: string | null
           config?: Json | null
           created_at?: string | null
           created_by?: string | null
           description?: string | null
+          detail?: Json | null
           duration_minutes?: number | null
           id?: string
+          language_code?: string | null
           name: string
           slug?: string | null
           total_points?: number | null
         }
         Update: {
-          app_id?: string
+          app_id?: string | null
           config?: Json | null
           created_at?: string | null
           created_by?: string | null
           description?: string | null
+          detail?: Json | null
           duration_minutes?: number | null
           id?: string
+          language_code?: string | null
           name?: string
           slug?: string | null
           total_points?: number | null
@@ -342,38 +351,43 @@ export type Database = {
           },
         ]
       }
-      language_exams: {
+      levels: {
         Row: {
-          app_id: string | null
           created_at: string | null
-          created_by: string | null
-          description: string | null
-          detail: Json | null
+          exam_id: string
           id: string
-          language_code: string
+          metadata: Json | null
           name: string
+          ordinal: number | null
+          slug: string
         }
         Insert: {
-          app_id?: string | null
           created_at?: string | null
-          created_by?: string | null
-          description?: string | null
-          detail?: Json | null
+          exam_id: string
           id?: string
-          language_code: string
+          metadata?: Json | null
           name: string
+          ordinal?: number | null
+          slug: string
         }
         Update: {
-          app_id?: string | null
           created_at?: string | null
-          created_by?: string | null
-          description?: string | null
-          detail?: Json | null
+          exam_id?: string
           id?: string
-          language_code?: string
+          metadata?: Json | null
           name?: string
+          ordinal?: number | null
+          slug?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "levels_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       practice_sessions: {
         Row: {
@@ -478,6 +492,7 @@ export type Database = {
           deleted_at: string | null
           difficulty: number | null
           id: string
+          level_id: string | null
           payload: Json | null
           tags: string[] | null
           time_limit_seconds: number | null
@@ -495,6 +510,7 @@ export type Database = {
           deleted_at?: string | null
           difficulty?: number | null
           id?: string
+          level_id?: string | null
           payload?: Json | null
           tags?: string[] | null
           time_limit_seconds?: number | null
@@ -512,6 +528,7 @@ export type Database = {
           deleted_at?: string | null
           difficulty?: number | null
           id?: string
+          level_id?: string | null
           payload?: Json | null
           tags?: string[] | null
           time_limit_seconds?: number | null
@@ -521,6 +538,13 @@ export type Database = {
           updated_by?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "fk_questions_level_id"
+            columns: ["level_id"]
+            isOneToOne: false
+            referencedRelation: "levels"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "questions_app_id_fkey"
             columns: ["app_id"]
@@ -632,28 +656,31 @@ export type Database = {
       user_selected_exams: {
         Row: {
           exam_id: string
+          exams_id: string | null
           id: string
           updated_at: string | null
           user_id: string
         }
         Insert: {
           exam_id: string
+          exams_id?: string | null
           id?: string
           updated_at?: string | null
           user_id: string
         }
         Update: {
           exam_id?: string
+          exams_id?: string | null
           id?: string
           updated_at?: string | null
           user_id?: string
         }
         Relationships: [
           {
-            foreignKeyName: "user_selected_exams_exam_id_fkey"
-            columns: ["exam_id"]
+            foreignKeyName: "fk_user_selected_exams_exams_id"
+            columns: ["exams_id"]
             isOneToOne: false
-            referencedRelation: "language_exams"
+            referencedRelation: "exams"
             referencedColumns: ["id"]
           },
         ]
