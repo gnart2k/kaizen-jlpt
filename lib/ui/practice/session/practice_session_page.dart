@@ -161,17 +161,61 @@ class _PracticeSessionPageState
     final progress =
         (state.currentIndex + 1) / state.questions.length.clamp(1, 999);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(100),
-          child: LinearProgressIndicator(
-            value: progress,
-            minHeight: 8,
-            backgroundColor: AppColors.current.greyscale200,
-            valueColor:
-                AlwaysStoppedAnimation<Color>(AppColors.current.primary500),
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            IconButton(
+              onPressed: state.isFirstQuestion
+                  ? null
+                  : () => bloc.add(PracticePreviousQuestionEvent()),
+              icon: Icon(
+                Icons.arrow_back_ios_new,
+                size: 20,
+                color: state.isFirstQuestion
+                    ? AppColors.current.greyscale400
+                    : AppColors.current.primary500,
+              ),
+            ),
+            IconButton(
+              onPressed: state.isLastQuestion
+                  ? null
+                  : () => bloc.add(PracticeNextQuestionEvent()),
+              icon: Icon(
+                Icons.arrow_forward_ios,
+                size: 20,
+                color: state.isLastQuestion
+                    ? AppColors.current.greyscale400
+                    : AppColors.current.primary500,
+              ),
+            ),
+          ],
+        ),
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                children: [
+                  Text(
+                    'Question ${state.currentIndex + 1} of ${state.questions.length}',
+                    style: AppTextStyles.bodyMediumBold
+                        .copyWith(color: AppColors.current.greyscale600),
+                  ),
+                  const Gap(8),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(100),
+                    child: LinearProgressIndicator(
+                      value: progress,
+                      minHeight: 8,
+                      backgroundColor: AppColors.current.greyscale200,
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                          AppColors.current.primary500),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ],
     );

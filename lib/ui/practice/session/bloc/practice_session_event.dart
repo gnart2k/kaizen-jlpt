@@ -34,6 +34,11 @@ class PracticeNextQuestionEvent extends PracticeSessionEvent {
   List<Object?> get props => [];
 }
 
+class PracticePreviousQuestionEvent extends PracticeSessionEvent {
+  @override
+  List<Object?> get props => [];
+}
+
 class PracticeSessionEndedEvent extends PracticeSessionEvent {
   @override
   List<Object?> get props => [];

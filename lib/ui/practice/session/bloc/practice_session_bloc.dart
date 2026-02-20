@@ -21,6 +21,7 @@ class PracticeSessionBloc
     on<PracticeAnswerSelectedEvent>(_onAnswerSelected);
     on<PracticeAnswerSubmittedEvent>(_onAnswerSubmitted);
     on<PracticeNextQuestionEvent>(_onNextQuestion);
+    on<PracticePreviousQuestionEvent>(_onPreviousQuestion);
     on<PracticeSessionEndedEvent>(_onSessionEnded);
   }
 
@@ -55,9 +56,6 @@ class PracticeSessionBloc
 
     final questions = entities
         .map((q) {
-          // Shuffle answers to randomize position if needed, or rely on DB/mapped position.
-          // If db has 'position', we can sort. For now we take them as is.
-          // We need to find the correct index.
           final options = q.answers.map((a) => a.content).toList();
           final correctIndex = q.answers.indexWhere((a) => a.isCorrect);
 
@@ -78,23 +76,39 @@ class PracticeSessionBloc
       status: PracticeSessionStatus.answering,
       isLoading: false,
       clearSelectedAnswer: true,
+      userAnswers: {},
+      submittedIndices: {},
     ));
   }
 
   FutureOr<void> _onAnswerSelected(
       PracticeAnswerSelectedEvent event, Emitter<PracticeSessionState> emit) {
-    if (state.status != PracticeSessionStatus.answering) return null;
-    emit(state.copyWith(selectedAnswerIndex: event.answerIndex));
+    if (state.submittedIndices.contains(state.currentIndex)) return null;
+    
+    final newUserAnswers = Map<int, int?>.from(state.userAnswers);
+    newUserAnswers[state.currentIndex] = event.answerIndex;
+
+    emit(state.copyWith(
+      selectedAnswerIndex: event.answerIndex,
+      userAnswers: newUserAnswers,
+    ));
   }
 
   FutureOr<void> _onAnswerSubmitted(
       PracticeAnswerSubmittedEvent event, Emitter<PracticeSessionState> emit) {
     if (state.selectedAnswerIndex == null) return null;
+    if (state.submittedIndices.contains(state.currentIndex)) return null;
+
+    final newSubmittedIndices = Set<int>.from(state.submittedIndices);
+    newSubmittedIndices.add(state.currentIndex);
+
     final newCorrectCount =
         state.correctCount + (state.isAnswerCorrect ? 1 : 0);
+        
     emit(state.copyWith(
       status: PracticeSessionStatus.showingResult,
       correctCount: newCorrectCount,
+      submittedIndices: newSubmittedIndices,
     ));
   }
 
@@ -103,12 +117,37 @@ class PracticeSessionBloc
     if (state.isLastQuestion) {
       emit(state.copyWith(status: PracticeSessionStatus.finished));
     } else {
+      final nextIndex = state.currentIndex + 1;
+      final isSubmitted = state.submittedIndices.contains(nextIndex);
+      final savedAnswer = state.userAnswers[nextIndex];
+
       emit(state.copyWith(
-        currentIndex: state.currentIndex + 1,
-        status: PracticeSessionStatus.answering,
-        clearSelectedAnswer: true,
+        currentIndex: nextIndex,
+        status: isSubmitted
+            ? PracticeSessionStatus.showingResult
+            : PracticeSessionStatus.answering,
+        selectedAnswerIndex: savedAnswer,
+        clearSelectedAnswer: savedAnswer == null,
       ));
     }
+  }
+
+  FutureOr<void> _onPreviousQuestion(
+      PracticePreviousQuestionEvent event, Emitter<PracticeSessionState> emit) {
+    if (state.isFirstQuestion) return null;
+
+    final prevIndex = state.currentIndex - 1;
+    final isSubmitted = state.submittedIndices.contains(prevIndex);
+    final savedAnswer = state.userAnswers[prevIndex];
+
+    emit(state.copyWith(
+      currentIndex: prevIndex,
+      status: isSubmitted
+          ? PracticeSessionStatus.showingResult
+          : PracticeSessionStatus.answering,
+      selectedAnswerIndex: savedAnswer,
+      clearSelectedAnswer: savedAnswer == null,
+    ));
   }
 
   FutureOr<void> _onSessionEnded(

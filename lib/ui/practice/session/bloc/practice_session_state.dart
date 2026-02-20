@@ -25,6 +25,8 @@ class PracticeSessionState extends BaseState {
   final int correctCount;
   final bool isLoading;
   final String? errorMessage;
+  final Map<int, int?> userAnswers;
+  final Set<int> submittedIndices;
 
   PracticeSessionState({
     this.questions = const [],
@@ -34,6 +36,8 @@ class PracticeSessionState extends BaseState {
     this.correctCount = 0,
     this.isLoading = false,
     this.errorMessage,
+    this.userAnswers = const {},
+    this.submittedIndices = const {},
   });
 
   PracticeQuestion? get currentQuestion =>
@@ -42,6 +46,7 @@ class PracticeSessionState extends BaseState {
           : null;
 
   bool get isLastQuestion => currentIndex >= questions.length - 1;
+  bool get isFirstQuestion => currentIndex <= 0;
 
   bool get isAnswerCorrect =>
       selectedAnswerIndex != null &&
@@ -58,6 +63,8 @@ class PracticeSessionState extends BaseState {
     bool? isLoading,
     String? errorMessage,
     bool clearError = false,
+    Map<int, int?>? userAnswers,
+    Set<int>? submittedIndices,
   }) {
     return PracticeSessionState(
       questions: questions ?? this.questions,
@@ -69,6 +76,8 @@ class PracticeSessionState extends BaseState {
       correctCount: correctCount ?? this.correctCount,
       isLoading: isLoading ?? this.isLoading,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
+      userAnswers: userAnswers ?? this.userAnswers,
+      submittedIndices: submittedIndices ?? this.submittedIndices,
     );
   }
 
@@ -81,5 +90,7 @@ class PracticeSessionState extends BaseState {
         correctCount,
         isLoading,
         errorMessage,
+        userAnswers,
+        submittedIndices,
       ];
 }
