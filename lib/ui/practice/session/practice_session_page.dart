@@ -8,7 +8,10 @@ import 'package:flutter_bloc_template/base/shared_view/common_app_bar.dart';
 import 'package:flutter_bloc_template/base/shared_view/common_button.dart';
 import 'package:flutter_bloc_template/base/shared_view/common_scaffold.dart';
 import 'package:flutter_bloc_template/base/shared_view/foundation_state.dart';
+import 'package:flutter_bloc_template/ui/home/components/home_app_bar_widget.dart';
+import 'package:flutter_bloc_template/ui/wrapper/desktop_wrapper.dart';
 import 'package:gap/gap.dart';
+import 'package:flutter_html/flutter_html.dart';
 
 import 'bloc/practice_session_bloc.dart';
 import 'bloc/practice_session_event.dart';
@@ -55,7 +58,7 @@ class _PracticeSessionPageState
             appBar: CommonAppBar(
               text: 'Loading...',
               leadingIcon: LeadingIcon.back,
-              onLeadingPressed: () => Navigator.of(context).pop(),
+              onLeadingPressed: () => context.router.back(),
             ),
             body: const Center(child: CircularProgressIndicator()),
           );
@@ -70,43 +73,41 @@ class _PracticeSessionPageState
 
   Widget _buildNoQuestionsScreen(BuildContext context) {
     return CommonScaffold(
-      appBar: CommonAppBar(
-        text: 'No Questions Available',
-        leadingIcon: LeadingIcon.back,
-        onLeadingPressed: () => Navigator.of(context).pop(),
-      ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(Dimens.paddingHorizontalLarge),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.inbox_outlined,
-                size: 80,
-                color: AppColors.current.greyscale400,
-              ),
-              const Gap(24),
-              Text(
-                'No questions found',
-                style: AppTextStyles.h5Bold,
-                textAlign: TextAlign.center,
-              ),
-              const Gap(12),
-              Text(
-                'There are no questions available for the selected level and category. Please try different options.',
-                style: AppTextStyles.bodyLargeRegular.copyWith(
-                  color: AppColors.current.greyscale600,
+      appBar: const HomeAppBarWidget(),
+      body: DesktopBodyWrapper(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(Dimens.paddingHorizontalLarge),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.inbox_outlined,
+                  size: 80,
+                  color: AppColors.current.greyscale400,
                 ),
-                textAlign: TextAlign.center,
-              ),
-              const Gap(32),
-              CommonButton(
-                title: 'Go Back',
-                fullWidth: true,
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ],
+                const Gap(24),
+                Text(
+                  'No questions found',
+                  style: AppTextStyles.h5Bold,
+                  textAlign: TextAlign.center,
+                ),
+                const Gap(12),
+                Text(
+                  'There are no questions available for the selected level and category. Please try different options.',
+                  style: AppTextStyles.bodyLargeRegular.copyWith(
+                    color: AppColors.current.greyscale600,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const Gap(32),
+                CommonButton(
+                  title: 'Go Back',
+                  fullWidth: true,
+                  onPressed: () => context.router.back(),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -121,52 +122,36 @@ class _PracticeSessionPageState
     if (question == null) return const SizedBox.shrink();
 
     return CommonScaffold(
-      appBar: CommonAppBar(
-        text: 'Question ${state.currentIndex + 1} / ${state.questions.length}',
-        leadingIcon: LeadingIcon.back,
-        onLeadingPressed: () {
-          bloc.add(PracticeSessionEndedEvent());
-        },
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Center(
-              child: Text(
-                '${state.correctCount} correct',
-                style: AppTextStyles.bodySmallBold
-                    .copyWith(color: AppColors.current.primary500),
+      appBar: const HomeAppBarWidget(),
+      body: DesktopBodyWrapper(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+              horizontal: Dimens.paddingHorizontalLarge),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Gap(8),
+              // Progress bar
+              _buildProgressBar(state),
+              const Gap(24),
+              // Question card
+              _buildQuestionCard(question.question),
+              const Gap(24),
+              // Answer options
+              Expanded(
+                child: ListView.separated(
+                  itemCount: question.options.length,
+                  separatorBuilder: (_, __) => const Gap(12),
+                  itemBuilder: (context, index) =>
+                      _buildOptionTile(context, state, index, question),
+                ),
               ),
-            ),
+              const Gap(16),
+              // Action button
+              _buildActionButton(context, state),
+              const Gap(24),
+            ],
           ),
-        ],
-      ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(
-            horizontal: Dimens.paddingHorizontalLarge),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Gap(8),
-            // Progress bar
-            _buildProgressBar(state),
-            const Gap(24),
-            // Question card
-            _buildQuestionCard(question.question),
-            const Gap(24),
-            // Answer options
-            Expanded(
-              child: ListView.separated(
-                itemCount: question.options.length,
-                separatorBuilder: (_, __) => const Gap(12),
-                itemBuilder: (context, index) =>
-                    _buildOptionTile(context, state, index, question),
-              ),
-            ),
-            const Gap(16),
-            // Action button
-            _buildActionButton(context, state),
-            const Gap(24),
-          ],
         ),
       ),
     );
@@ -207,10 +192,17 @@ class _PracticeSessionPageState
           ),
         ],
       ),
-      child: Text(
-        question,
-        style: AppTextStyles.h5Bold,
-        textAlign: TextAlign.center,
+      child: Html(
+        data: question,
+        style: {
+          "body": Style(
+            margin: Margins.zero,
+            padding: HtmlPaddings.zero,
+            textAlign: TextAlign.center,
+            fontSize: FontSize(18),
+            fontWeight: FontWeight.bold,
+          ),
+        },
       ),
     );
   }

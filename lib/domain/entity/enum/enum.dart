@@ -28,27 +28,34 @@ enum SocialAuthProvider {
 enum BottomTab {
   home,
   practice,
-  inbox,
+  mockExam,
   transaction,
   profile;
 
   Widget fromWidget([bool enable = false]) {
     final path = switch (this) {
       BottomTab.home => enable ? Assets.icons.homeEnable : Assets.icons.home,
-      BottomTab.practice => enable ? Assets.icons.documentEnable : Assets.icons.document,
-      BottomTab.inbox => enable ? Assets.icons.chatEnable : Assets.icons.chat,
-      BottomTab.transaction => enable ? Assets.icons.buyEnable : Assets.icons.buy,
-      BottomTab.profile => enable ? Assets.icons.profileEnable : Assets.icons.profile,
+      BottomTab.practice =>
+        enable ? Assets.icons.documentEnable : Assets.icons.document,
+      BottomTab.mockExam =>
+        enable ? Assets.icons.documentEnable : Assets.icons.document,
+      BottomTab.transaction =>
+        enable ? Assets.icons.buyEnable : Assets.icons.buy,
+      BottomTab.profile =>
+        enable ? Assets.icons.profileEnable : Assets.icons.profile,
     };
 
     return path.svg(width: 24, height: 24);
   }
 
+  Widget fromSelectedWidget() => fromWidget(true);
+  Widget fromUnselectedWidget() => fromWidget(false);
+
   String fromTitle() {
     return switch (this) {
       BottomTab.home => S.current.home,
       BottomTab.practice => S.current.practice,
-      BottomTab.inbox => S.current.inbox,
+      BottomTab.mockExam => S.current.mockExam,
       BottomTab.transaction => S.current.transaction,
       BottomTab.profile => S.current.profile,
     };
@@ -173,7 +180,7 @@ enum HelpCenterTab {
   contactUs;
 
   String fromTitle() {
-    return switch(this) {
+    return switch (this) {
       HelpCenterTab.faq => 'FAQ',
       HelpCenterTab.contactUs => 'Contact us',
     };

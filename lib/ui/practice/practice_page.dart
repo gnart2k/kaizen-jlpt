@@ -9,6 +9,8 @@ import 'package:flutter_bloc_template/base/shared_view/common_button.dart';
 import 'package:flutter_bloc_template/base/shared_view/common_scaffold.dart';
 import 'package:flutter_bloc_template/base/shared_view/foundation_state.dart';
 import 'package:flutter_bloc_template/navigation/router.gr.dart';
+import 'package:flutter_bloc_template/ui/home/components/home_app_bar_widget.dart';
+import 'package:flutter_bloc_template/ui/wrapper/desktop_wrapper.dart';
 import 'package:gap/gap.dart';
 
 import 'bloc/practice_bloc.dart';
@@ -37,96 +39,94 @@ class _PracticePageState extends FoundationState<PracticePage, PracticeBloc> {
   Widget buildPage(BuildContext context) {
     return CommonScaffold(
       backgroundColor: AppColors.current.scaffoldColor,
-      appBar: CommonAppBar(
-        text: 'Practice',
-        automaticallyImplyLeading: false,
-        leadingWidth: 0,
-        leadingIcon: LeadingIcon.none,
-        centerTitle: false,
-      ),
-      body: BlocBuilder<PracticeBloc, PracticeState>(
-        builder: (context, state) {
-          return SingleChildScrollView(
-            padding: const EdgeInsets.all(Dimens.paddingHorizontalLarge),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Gap(8),
-                Text(
-                  'Configure your practice session',
-                  style: AppTextStyles.bodyLargeRegular
-                      .copyWith(color: AppColors.current.greyscale600),
-                ),
-                const Gap(28),
-
-                // ── Level ──────────────────────────────────────────────────
-                _sectionLabel('Level'),
-                const Gap(12),
-                if (state.isLoading)
-                  const Center(child: CircularProgressIndicator())
-                else if (state.levels.isEmpty)
-                   const Text('No levels available.')
-                else
-                  _chipGroup(
-                    items: state.levels.map((e) => e.name).toList(),
-                    selected: state.selectedLevel,
-                    onTap: (v) => bloc.add(PracticeLevelChangedEvent(v)),
+      appBar: const HomeAppBarWidget(),
+      body: DesktopBodyWrapper(
+        child: BlocBuilder<PracticeBloc, PracticeState>(
+          builder: (context, state) {
+            return SingleChildScrollView(
+              padding: const EdgeInsets.all(Dimens.paddingHorizontalLarge),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Gap(8),
+                  Text(
+                    'Configure your practice session',
+                    style: AppTextStyles.bodyLargeRegular
+                        .copyWith(color: AppColors.current.greyscale600),
                   ),
-                const Gap(24),
+                  const Gap(28),
 
-                // ── Category ───────────────────────────────────────────────
-                _sectionLabel('Category'),
-                const Gap(12),
-                if (state.isLoading)
-                  const SizedBox.shrink() // Don't show double loaders
-                else if (state.categories.isEmpty)
+                  // ── Level ──────────────────────────────────────────────────
+                  _sectionLabel('Level'),
+                  const Gap(12),
+                  if (state.isLoading)
+                    const Center(child: CircularProgressIndicator())
+                  else if (state.levels.isEmpty)
+                    const Text('No levels available.')
+                  else
+                    _chipGroup(
+                      items: state.levels.map((e) => e.name).toList(),
+                      selected: state.selectedLevel,
+                      onTap: (v) => bloc.add(PracticeLevelChangedEvent(v)),
+                    ),
+                  const Gap(24),
+
+                  // ── Category ───────────────────────────────────────────────
+                  _sectionLabel('Category'),
+                  const Gap(12),
+                  if (state.isLoading)
+                    const SizedBox.shrink() // Don't show double loaders
+                  else if (state.categories.isEmpty)
                     const Text('No categories available.')
-                else
+                  else
+                    _chipGroup(
+                      items: state.categories.map((e) => e.name).toList(),
+                      selected: state.selectedCategory,
+                      onTap: (v) => bloc.add(PracticeCategoryChangedEvent(v)),
+                    ),
+                  const Gap(24),
+
+                  // ── Question count ─────────────────────────────────────────
+                  _sectionLabel('Number of Questions'),
+                  const Gap(12),
                   _chipGroup(
-                    items: state.categories.map((e) => e.name).toList(),
-                    selected: state.selectedCategory,
-                    onTap: (v) => bloc.add(PracticeCategoryChangedEvent(v)),
+                    items: _questionCounts.map((e) => '$e').toList(),
+                    selected: '${state.questionCount}',
+                    onTap: (v) => bloc
+                        .add(PracticeQuestionCountChangedEvent(int.parse(v))),
                   ),
-                const Gap(24),
+                  const Gap(40),
 
-                // ── Question count ─────────────────────────────────────────
-                _sectionLabel('Number of Questions'),
-                const Gap(12),
-                _chipGroup(
-                  items: _questionCounts.map((e) => '$e').toList(),
-                  selected: '${state.questionCount}',
-                  onTap: (v) => bloc.add(
-                      PracticeQuestionCountChangedEvent(int.parse(v))),
-                ),
-                const Gap(40),
+                  // ── Start button ───────────────────────────────────────────
+                  CommonButton(
+                    title: 'Start Practice',
+                    fullWidth: true,
+                    enable: state.isConfigValid,
+                    onPressed: () {
+                      if (!state.isConfigValid) return;
 
-                // ── Start button ───────────────────────────────────────────
-                CommonButton(
-                  title: 'Start Practice',
-                  fullWidth: true,
-                  enable: state.isConfigValid,
-                  onPressed: () {
-                    if (!state.isConfigValid) return;
-                    
-                    final selectedLevelId = state.levels
-                        .firstWhere((e) => e.name == state.selectedLevel)
-                        .id;
-                    final selectedCategoryId = state.categories
-                        .firstWhere((e) => e.name == state.selectedCategory)
-                        .id;
+                      final selectedLevelId = state.levels
+                          .firstWhere((e) => e.name == state.selectedLevel)
+                          .id;
+                      final selectedCategoryId = state.categories
+                          .firstWhere((e) => e.name == state.selectedCategory)
+                          .id;
 
-                    AutoRouter.of(context).push(PracticeSessionRoute(
-                      level: selectedLevelId,
-                      category: selectedCategoryId,
-                      questionCount: state.questionCount,
-                    ));
-                  },
-                ),
-                const Gap(24),
-              ],
-            ),
-          );
-        },
+                      context.router.push(
+                        PracticeSessionRoute(
+                          level: selectedLevelId,
+                          category: selectedCategoryId,
+                          questionCount: state.questionCount,
+                        ),
+                      );
+                    },
+                  ),
+                  const Gap(24),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -149,8 +149,7 @@ class _PracticePageState extends FoundationState<PracticePage, PracticeBloc> {
           onTap: () => onTap(item),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
-            padding:
-                const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             decoration: BoxDecoration(
               color: isSelected
                   ? AppColors.current.primary500

@@ -12,6 +12,7 @@ import 'package:flutter_bloc_template/ui/home/components/home_banner_slide_widge
 import 'package:flutter_bloc_template/ui/home/components/home_most_popular_courses_widget.dart';
 import 'package:flutter_bloc_template/ui/home/components/home_search_widget.dart';
 import 'package:flutter_bloc_template/ui/home/components/home_top_mentors_widget.dart';
+import 'package:flutter_bloc_template/ui/wrapper/desktop_wrapper.dart';
 import 'package:gap/gap.dart';
 
 import '../../domain/entity/course/category_entity.dart';
@@ -38,61 +39,8 @@ class _HomePageState extends FoundationState<HomePage, HomeBloc> {
   Widget buildPage(BuildContext context) {
     return CommonScaffold(
       appBar: const HomeAppBarWidget(),
-      body: SingleChildScrollView(
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimens.paddingHorizontalLarge),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Gap(24),
-                    GestureDetector(
-                      onTap: () {
-                        AutoRouter.of(context).push(const HomeSearchRoute());
-                      },
-                      behavior: HitTestBehavior.opaque,
-                      child: IgnorePointer(
-                          ignoring: true,
-                          child: HomeSearchWidget(
-                            onChanged: (String value) {},
-                          )),
-                    ),
-                    const Gap(24),
-                    BlocSelector<HomeBloc, HomeState, List<PromoteEntity>>(
-                      selector: (state) => state.promotes,
-                      builder: (_, promotes) {
-                        return HomeBannerSlideWidget(items: promotes);
-                      },
-                    ),
-                    const Gap(24),
-                    BlocSelector<HomeBloc, HomeState, List<MentorEntity>>(
-                      selector: (state) => state.mentors,
-                      builder: (_, mentors) {
-                        return HomeTopMentorsWidget(items: mentors);
-                      },
-                    ),
-                  ],
-                )),
-            const Gap(24),
-            BlocBuilder<HomeBloc, HomeState>(
-              buildWhen: (prev, curr) =>
-                  (prev.courses != curr.courses) || (prev.categories != curr.categories) || (prev.categoryId != curr.categoryId),
-              builder: (_, state) {
-                return HomeMostPopularCoursesWidget(
-                  courses: state.courses,
-                  categories: state.categories,
-                  categoryId: state.categoryId,
-                  onCategoryChanged: (CategoryEntity value) {
-                    bloc.add(HomeCategoryChangedEvent(value.id));
-                  },
-                );
-              },
-            ),
-          ],
-        ),
+      body: DesktopBodyWrapper(
+        child: Text("main page"),
       ),
     );
   }

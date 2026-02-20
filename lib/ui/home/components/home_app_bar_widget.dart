@@ -25,6 +25,7 @@ class HomeAppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     return SafeArea(
       child: Container(
         height: double.infinity,
+        color: Colors.white,
         padding: const EdgeInsets.symmetric(horizontal: Dimens.paddingHorizontalLarge),
         child: IntrinsicHeight(
           child: Row(

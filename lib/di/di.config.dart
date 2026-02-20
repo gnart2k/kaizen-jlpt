@@ -111,12 +111,12 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i183.AuthRepoImpl(gh<_i762.AuthService>()));
     gh.lazySingleton<_i414.AppNavigator>(
         () => _i285.AppNavigatorImpl(gh<_i502.AppRouter>()));
-    gh.factory<_i445.UpdateExamUseCase>(
-        () => _i445.UpdateExamUseCase(gh<_i575.UserRepo>()));
-    gh.factory<_i848.FetchLanguageExamsUseCase>(
-        () => _i848.FetchLanguageExamsUseCase(gh<_i575.UserRepo>()));
     gh.factory<_i525.FetchCurrentExamUseCase>(
         () => _i525.FetchCurrentExamUseCase(gh<_i575.UserRepo>()));
+    gh.factory<_i848.FetchLanguageExamsUseCase>(
+        () => _i848.FetchLanguageExamsUseCase(gh<_i575.UserRepo>()));
+    gh.factory<_i445.UpdateExamUseCase>(
+        () => _i445.UpdateExamUseCase(gh<_i575.UserRepo>()));
     gh.factory<_i648.PracticeSessionBloc>(
         () => _i648.PracticeSessionBloc(gh<_i893.QuestionRepo>()));
     gh.lazySingleton<_i746.RefreshTokenInterceptor>(

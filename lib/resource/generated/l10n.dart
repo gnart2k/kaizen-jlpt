@@ -320,6 +320,16 @@ class S {
     );
   }
 
+  /// `Mock Exam`
+  String get mockExam {
+    return Intl.message(
+      'Mock Exam',
+      name: 'mockExam',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Transaction`
   String get transaction {
     return Intl.message(

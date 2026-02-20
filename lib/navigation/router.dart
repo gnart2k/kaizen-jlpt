@@ -17,17 +17,21 @@ class AppRouter extends RootStackRouter {
         ),
         AutoRoute(page: OnboardingRoute.page),
         AutoRoute(page: ChooseExamRoute.page),
-        AutoRoute(page: MainRoute.page),
         AutoRoute(page: LetInRoute.page),
         AutoRoute(page: LoginRoute.page),
         AutoRoute(page: SignUpRoute.page),
         AutoRoute(
-          initial: false,
           page: MainRoute.page,
           children: <AutoRoute>[
             AutoRoute(page: HomeRoute.page, initial: true),
-            AutoRoute(page: PracticeRoute.page),
-            AutoRoute(page: InboxRoute.page),
+            AutoRoute(
+              page: PracticeTabRoute.page,
+              children: [
+                AutoRoute(page: PracticeRoute.page, initial: true),
+                AutoRoute(page: PracticeSessionRoute.page),
+              ],
+            ),
+            AutoRoute(page: MockExamRoute.page),
             AutoRoute(page: TransactionRoute.page),
             AutoRoute(page: ProfileRoute.page),
           ],
@@ -36,7 +40,6 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: CourseListRoute.page),
         AutoRoute(page: CourseDetailRoute.page),
         AutoRoute(page: LessonVideoPlayerRoute.page),
-        AutoRoute(page: PracticeSessionRoute.page),
 
         // Profile
         AutoRoute(page: EditProfileRoute.page),
@@ -51,8 +54,8 @@ class AppRouter extends RootStackRouter {
 
   List<PageRouteInfo> tabRoutes = [
     const HomeRoute(),
-    const PracticeRoute(),
-    const InboxRoute(),
+    const PracticeTabRoute(),
+    const MockExamRoute(),
     const TransactionRoute(),
     const ProfileRoute(),
   ];
