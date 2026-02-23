@@ -237,7 +237,7 @@ class _PracticeSessionPageState
         ],
       ),
       child: Html(
-        data: question,
+        data: question.replaceAll('\\n', '<br>').replaceAll('\n', '<br>'),
         style: {
           "body": Style(
             margin: Margins.zero,
@@ -317,10 +317,18 @@ class _PracticeSessionPageState
             ),
             const Gap(12),
             Expanded(
-              child: Text(
-                question.options[index],
-                style:
-                    AppTextStyles.bodyLargeRegular.copyWith(color: textColor),
+              child: Html(
+                data: question.options[index]
+                    .replaceAll('\\n', '<br>')
+                    .replaceAll('\n', '<br>'),
+                style: {
+                  "body": Style(
+                    margin: Margins.zero,
+                    padding: HtmlPaddings.zero,
+                    fontSize: FontSize(16),
+                    color: textColor,
+                  ),
+                },
               ),
             ),
             if (isSubmitted && isCorrect)

@@ -14,11 +14,13 @@ class QuestionRepoImpl extends BaseRepository implements QuestionRepo {
     required String levelId,
     required String categoryId,
     required int limit,
-  }) {
+  }) async {
+    final appId = await getAppId();
     return handleStorageCall(
       Supabase.instance.client
           .from('questions')
           .select('*, answer_choices(*)')
+          .eq('app_id', appId)
           .eq('level_id', levelId)
           .eq('category_id', categoryId)
           .limit(limit),

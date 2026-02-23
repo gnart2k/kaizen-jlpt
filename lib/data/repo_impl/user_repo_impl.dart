@@ -53,11 +53,13 @@ class UserRepoImpl extends BaseRepository implements UserRepo {
   }
 
   @override
-  Future<Result<List<ExamEntity>>> fetchLanguageExams(String languageCode) {
+  Future<Result<List<ExamEntity>>> fetchLanguageExams(String languageCode) async {
+    final appId = await getAppId();
     return handleStorageCall(
       Supabase.instance.client
           .from('exams')
           .select()
+          .eq('app_id', appId)
           .eq('language_code', languageCode),
       mapper: (resp) {
         final list = resp as List<dynamic>?;

@@ -30,11 +30,13 @@ class ExamRepoImpl extends BaseRepository implements ExamRepo {
   }
 
   @override
-  Future<Result<List<ExamCategoryEntity>>> fetchCategories(String examId) {
+  Future<Result<List<ExamCategoryEntity>>> fetchCategories(String examId) async {
+    final appId = await getAppId();
     return handleStorageCall(
       Supabase.instance.client
           .from('categories')
           .select()
+          .eq('app_id', appId)
           .eq('exam_id', examId)
           .order('position', ascending: true),
       mapper: (resp) {

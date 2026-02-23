@@ -2,8 +2,10 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc_template/base/constants/app_constants.dart';
 import 'package:flutter_bloc_template/base/helper/duration_provider.dart';
 import 'package:flutter_bloc_template/base/helper/log.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../data/data_source/remote/dto/api_response.dart';
 import '../exception/app_exception.dart';
@@ -100,5 +102,19 @@ abstract class BaseRepository {
       CoreLog.e("Database operation failed: $exception");
       return Result.failure(AppException("Database operation failed: $exception", type: AppExceptionType.unknown));
     }
+  }
+  /// Get App ID from database based on AppConstants.appName
+  Future<String> getAppId() async {
+    final resp = await Supabase.instance.client
+        .from('apps')
+        .select('id')
+        .eq('name', AppConstants.appName)
+        .maybeSingle();
+
+    if (resp == null) {
+      throw AppException("Application '${AppConstants.appName}' not found in database",
+          type: AppExceptionType.unknown);
+    }
+    return resp['id'] as String;
   }
 }

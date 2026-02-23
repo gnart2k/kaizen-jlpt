@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../../base/bloc/base_bloc/base_bloc.dart';
+import '../../../../base/constants/app_constants.dart';
 import '../../../../base/helper/result.dart';
 import '../../../../domain/use_case/user/fetch_language_exams_use_case.dart';
 import '../../../../domain/use_case/user/update_exam_use_case.dart';
@@ -28,8 +29,8 @@ class ChooseExamBloc extends BaseBloc<ChooseExamEvent, ChooseExamState> {
     await runAction(
       onAction: () async {
         emit(state.copyWith(isLoading: true, error: null));
-        // Matched with database case 'jp'
-        final result = await _fetchLanguageExamsUseCase.invoke('jp');
+        // Matched with database case
+        final result = await _fetchLanguageExamsUseCase.invoke(AppConstants.defaultLanguageCode);
 
         result.when(
           ok: (exams) {
